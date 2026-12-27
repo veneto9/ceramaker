@@ -193,7 +193,7 @@
         <div>
           <h3 class="text-[1.0625rem] font-semibold mb-2 text-[var(--primary-color)]">Ceramaker</h3>
           <p class="text-[0.80rem] opacity-90">Argilas e ferramentas especiais para ceramistas.</p>
-          <p class="text-[0.60rem] opacity-70 mt-4">© 2025 Ceramaker. Todos os direitos reservados.</p>
+          <p class="text-[0.60rem] opacity-70 mt-4">© <span id="year"></span> Ceramaker. Todos os direitos reservados.</p>
         </div>
 
         <div>
@@ -230,6 +230,9 @@
   </div>
 </footer>
 
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <script>
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>

@@ -105,15 +105,15 @@
 
   <!-- Filtros -->
   <section class="container-main mt-6">
-    <div class="bg-white rounded-2xl p-4 shadow-smooth flex flex-wrap items-center gap-3">
+    <div role="group" aria-label="Filtrar catálogo de argilas" class="bg-white rounded-2xl p-4 shadow-smooth flex flex-wrap items-center gap-3">
       <span class="text-sm text-[color:rgba(0,0,0,.55)]">Filtrar por:</span>
-      <button data-filter="" class="chip active px-3 py-1.5 rounded-full border bg-[var(--tertiary-color)] text-[var(--background-color)] text-sm">Todas</button>
-      <button data-filter="baixa" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Baixa temperatura</button>
-      <button data-filter="media" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Média temperatura</button>
-      <button data-filter="alta" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Alta temperatura</button>
-      <button data-filter="escultura" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Escultura</button>
-      <button data-filter="torno" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Torno</button>
-      <button data-filter="queima-reducao" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Redução</button>
+      <button type="button" data-filter="" aria-pressed="true" class="chip active px-3 py-1.5 rounded-full border bg-[var(--tertiary-color)] text-[var(--background-color)] text-sm">Todas</button>
+      <button type="button" data-filter="baixa" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Baixa temperatura</button>
+      <button type="button" data-filter="media" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Média temperatura</button>
+      <button type="button" data-filter="alta" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Alta temperatura</button>
+      <button type="button" data-filter="escultura" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Escultura</button>
+      <button type="button" data-filter="torno" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Torno</button>
+      <button type="button" data-filter="queima-reducao" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Redução</button>
     </div>
   </section>
 
@@ -342,6 +342,10 @@
     });
   });
 </script>
+
+<p id="filter-empty-message" class="col-span-full py-8 text-center text-sm text-[var(--secondary-color)]" role="status" aria-live="polite" hidden>
+  Nenhuma argila cadastrada para este filtro.
+</p>
 
 </main>
 
@@ -668,7 +672,7 @@
         <div>
           <h3 class="text-[1.0625rem] font-semibold mb-2 text-[var(--primary-color)]">Ceramaker</h3>
           <p class="text-[0.80rem] opacity-90">Argilas e ferramentas especiais para ceramistas.</p>
-          <p class="text-[0.60rem] opacity-70 mt-4">© 2025 Ceramaker. Todos os direitos reservados.</p>
+          <p class="text-[0.60rem] opacity-70 mt-4">© <span id="year"></span> Ceramaker. Todos os direitos reservados.</p>
         </div>
 
         <div>
@@ -709,24 +713,33 @@
 
   <!-- Scripts -->
   <script>
-    // Ano no rodapé
-    document.getElementById('year').textContent = new Date().getFullYear();
-
     // Filtro por chips
     const chips = document.querySelectorAll('.chip');
     const cards = document.querySelectorAll('.argila');
+    const emptyMessage = document.getElementById('filter-empty-message');
+
     chips.forEach(chip => {
       chip.addEventListener('click', () => {
         chips.forEach(c => c.classList.remove('bg-[var(--tertiary-color)]','text-[var(--background-color)]','active'));
         chip.classList.add('bg-[var(--tertiary-color)]','text-[var(--background-color)]','active');
         const tag = chip.dataset.filter;
+        let visibleCount = 0;
+
         cards.forEach(card => {
           const tags = (card.dataset.tags || '').split(' ').filter(Boolean);
           const show = !tag || tag === '' || tags.includes(tag);
           card.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
         });
+
+        chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+        if (emptyMessage) emptyMessage.hidden = visibleCount > 0;
       });
     });
+
+    // Year update is last so an unexpected failure cannot block filter setup.
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
   </script>
   <script>
   // Acessibilidade: permite abrir/fechar com Enter/Espaço no <summary>
