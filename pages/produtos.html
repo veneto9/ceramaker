@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+  <link rel="icon" href="/images/favicon.png" type="image/png"/>
+  <link rel="apple-touch-icon" href="/images/favicon.png"/>
+  <title>Produtos Ceramaker | Argilas, ferramentas e kits</title>
+  <link rel="canonical" href="https://ceramaker.com.br/pages/produtos.html">
+  <meta name="description" content="Conheça nossas massas cerâmicas, ferramentas, kits e acessórios para modelagem, escultura e cerâmica artesanal." />
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (CDN para protótipo) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --primary-color:#ebbd53;   /* Amarelo da marca */
+    --secondary-color:#615b4e; /* Marrom escuro */
+    --tertiary-color:#a6492e;  /* Marrom avermelhado */
+    --text-color:#692e26;      /* Texto */
+    --background-color:#ebe5d9;/* Fundo creme */
+  }
+
+  /* Escala tipográfica global: reduz todo o site sem zoom/transform */
+  html { font-size: 90%; }  /* 65% de 16px = ~10.4px; ajuste fino aqui (ex.: 70%) */
+
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--background-color);
+    color:var(--text-color);
+    line-height:1.6;
+  }
+
+  h1,h2,h3,h4{ font-family:'Poppins',sans-serif; font-weight:600 }
+
+  /* Use rem para o container para acompanhar a escala global */
+  .container-main{
+    max-width: 80rem;    /* era 1280px; com html=65% vira ~832px visuais */
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  @media (min-width:640px){ .container-main{ padding:0 1.5rem } }
+  @media (min-width:1024px){ .container-main{ padding:0 2rem } }
+
+  /* Sombra em rem (opcional; acompanha a escala visual) */
+  .shadow-smooth{
+    /* 0 10px 25px -10px -> em rem (10/16=0.625, 25/16=1.5625) */
+    box-shadow: 0 0.625rem 1.5625rem -0.625rem rgba(34,23,12,.25);
+  }
+  #catalogo [hidden], #main-content [hidden]{display:none!important}
+  #filtros-argila{margin-top:.75rem}
+  #catalogo .categoria,#catalogo .chip{color:var(--secondary-color);background:white}
+  #catalogo .categoria:hover,#catalogo .chip:hover{background:#f8eed7}
+  #catalogo [aria-current="page"],#catalogo .chip[aria-pressed="true"]{background:#a6492e;color:white;border-color:#a6492e}
+  #catalogo .categoria[aria-current="page"]{background:#a6492e;color:white}
+  #catalogo :focus-visible{outline:3px solid #692e26;outline-offset:3px}
+</style>
+
+  <!-- SEO estruturado (opcional) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"CollectionPage",
+    "@id":"https://ceramaker.com.br/pages/produtos.html#webpage",
+    "name":"Produtos Ceramaker",
+    "description":"Conheça nossas massas cerâmicas, ferramentas, kits e acessórios para modelagem, escultura e cerâmica artesanal.",
+    "url":"https://ceramaker.com.br/pages/produtos.html",
+    "isPartOf":{"@id":"https://ceramaker.com.br/#website"},
+    "publisher":{"@id":"https://ceramaker.com.br/#organization"},
+    "about":["massas cerâmicas","argilas","ferramentas","kits de modelagem"]
+  }
+  </script>
+</head>
+<body class="antialiased">
+
+  <!-- Header / Breadcrumb (estilo do index) -->
+  <header class="bg-[var(--background-color)] py-8 px-4 sm:px-6 lg:px-8 shadow-none">
+    <div class="container-main flex flex-col md:flex-row items-center justify-between gap-6 md:gap-12">
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <a href="/" class="inline-block">
+          <!-- dobro do tamanho padrão do seu breadcrumb -->
+          <img src="/Logo.png" alt="Ceramaker" class="h-20 sm:h-24 lg:h-28 w-auto" loading="eager" decoding="async">
+        </a>
+      </div>
+
+      <!-- Chamada curta -->
+      <div class="flex-1 flex flex-col items-center md:items-start text-center md:text-left">
+        <nav class="text-sm text-[var(--secondary-color)] flex items-center gap-2">
+          <a href="/" class="hover:text-[var(--tertiary-color)]">Início</a>
+          <span class="opacity-50">/</span>
+          <span class="opacity-70">Produtos</span>
+        </nav>
+        <h1 class="text-3xl sm:text-4xl font-bold text-[var(--secondary-color)] mt-2" style="text-wrap: balance;">
+          Produtos Ceramaker
+        </h1>
+        <p class="text-[var(--text-color)] text-lg mt-2 max-w-xl" style="text-wrap: pretty;">
+          Conheça nossas massas cerâmicas, ferramentas, kits e acessórios para modelagem, escultura e cerâmica artesanal.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="#catalogo" class="rounded-full bg-[var(--tertiary-color)] text-white px-5 py-3 font-semibold shadow-smooth hover:bg-[var(--secondary-color)]">Ver Catálogo</a>
+          <a href="#faq" class="rounded-full bg-white text-[var(--tertiary-color)] px-5 py-3 border border-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20">Dúvidas Frequentes</a>
+        </div>
+      </div>
+
+      <!-- CTA WhatsApp -->
+      <div class="flex-shrink-0">
+        <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-[var(--background-color)] px-4 py-2 text-sm shadow-sm hover:bg-[var(--secondary-color)]">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section id="catalogo" class="container-main mt-6" aria-label="Categorias e filtros">
+    <nav class="bg-white rounded-2xl p-4 shadow-smooth flex flex-wrap items-center gap-3" aria-label="Categorias de produtos">
+      <a class="categoria px-3 py-1.5 rounded-full border text-sm" data-categoria="" href="/pages/produtos.html#catalogo">Todos</a>
+      <a class="categoria px-3 py-1.5 rounded-full border text-sm" data-categoria="massas" href="/pages/produtos.html?categoria=massas#catalogo">Massas cerâmicas</a>
+      <a class="categoria px-3 py-1.5 rounded-full border text-sm" data-categoria="argilas" href="/pages/produtos.html?categoria=argilas#catalogo">Argilas</a>
+      <a class="categoria px-3 py-1.5 rounded-full border text-sm" data-categoria="ferramentas" href="/pages/produtos.html?categoria=ferramentas#catalogo">Ferramentas</a>
+      <a class="categoria px-3 py-1.5 rounded-full border text-sm" data-categoria="kits" href="/pages/produtos.html?categoria=kits#catalogo">Kits</a>
+      <a class="categoria px-3 py-1.5 rounded-full border text-sm" data-categoria="esponjas" href="/pages/produtos.html?categoria=esponjas#catalogo">Esponjas</a>
+    </nav>
+    <div hidden id="filtros-argila" role="group" aria-label="Filtrar catálogo de argilas" class="bg-white rounded-2xl p-4 shadow-smooth flex flex-wrap items-center gap-3">
+      <span class="text-sm text-[color:rgba(0,0,0,.55)]">Filtrar por:</span>
+      <button type="button" data-filter="" aria-pressed="true" class="chip px-3 py-1.5 rounded-full border text-sm">Todas</button>
+      <button type="button" data-filter="baixa" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Baixa temperatura</button>
+      <button type="button" data-filter="media" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Média temperatura</button>
+      <button type="button" data-filter="alta" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Alta temperatura</button>
+      <button type="button" data-filter="escultura" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Escultura</button>
+      <button type="button" data-filter="torno" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Torno</button>
+      <button type="button" data-filter="queima-reducao" aria-pressed="false" class="chip px-3 py-1.5 rounded-full border bg-white text-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20 text-sm transition-colors">Redução</button>
+    </div>
+  </section>
+
+  <!-- ============================
+     PRODUTOS
+================================ -->
+
+<main id="main-content" class="container-main py-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<!-- Kit de modelagem -->
+<article class="produto" data-categorias="ferramentas kits" id="card-kit-modelagem-8-pecas">
+  <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
+    <header class="mb-3">
+      <h3 class="text-xl font-semibold">
+        <a href="/pages/kit-modelagem-8-pecas.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes do kit de modelagem com 8 peças">Kit de modelagem com 8 peças</a>
+      </h3>
+      <p class="text-sm text-[color:rgba(0,0,0,.6)]">
+        <a href="/pages/kit-modelagem-8-pecas.html" class="hover:underline" aria-label="Ver descrição completa do kit de modelagem com 8 peças">Ferramentas | Kit</a>
+      </p>
+    </header>
+
+    <a href="/pages/kit-modelagem-8-pecas.html" aria-label="Abrir página de detalhes do kit de modelagem com 8 peças" class="block relative">
+      <img id="img-kit-modelagem-8-pecas" 
+           src="/images/kit-modelagem-8-pecas/conjunto.webp" 
+           alt="Kit de modelagem e exemplos de uso"
+           class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" 
+           loading="eager" decoding="async" />
+    </a>
+
+    <p class="text-sm text-[var(--secondary-color)] my-4">
+      Corte, modelagem, desbaste e acabamento
+    </p>
+
+    <footer class="mt-auto flex items-center justify-between">
+      <a href="/pages/kit-modelagem-8-pecas.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a kit de modelagem com 8 peças">Saiba mais</a>
+      <a href="https://wa.me/5521998898984?text=Ol%C3%A1!%20Gostaria%20de%20comprar%20o%20kit%20de%20modelagem%20com%208%20pe%C3%A7as." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar kit de modelagem com 8 peças via WhatsApp">Comprar</a>
+    </footer>
+  </div>
+</article>
+
+<script>
+  // Carrossel simples: troca automática entre as fotos do kit
+  document.addEventListener("DOMContentLoaded", () => {
+    const img = document.getElementById("img-kit-modelagem-8-pecas");
+    const imagens = [
+      "/images/kit-modelagem-8-pecas/conjunto.webp",
+      "/images/kit-modelagem-8-pecas/modelagem.webp",
+      "/images/kit-modelagem-8-pecas/acabamento.webp"
+    ];
+    let index = 0;
+
+    setInterval(() => {
+      if (img.closest("article").hidden || document.hidden) return;
+      index = (index + 1) % imagens.length;
+      img.classList.add("opacity-0");
+      setTimeout(() => {
+        img.src = imagens[index];
+        img.classList.remove("opacity-0");
+      }, 500);
+    }, 3500);
+  });
+</script>
+
+<!-- Bianca -->
+<article class="argila produto" data-categorias="massas argilas" data-tags="baixa torno" id="card-bianca">
+  <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
+    <header class="mb-3">
+      <h3 class="text-xl font-semibold">
+        <a href="/pages/bianca.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Bianca">Bianca</a>
+      </h3>
+      <p class="text-sm text-[color:rgba(0,0,0,.6)]">
+        <a href="/pages/bianca.html" class="hover:underline" aria-label="Ver descrição completa da argila Bianca">Base clara | Lisa | Versátil</a>
+      </p>
+    </header>
+
+    <a href="/pages/bianca.html" aria-label="Abrir página de detalhes da argila Bianca" class="block relative">
+      <img id="img-bianca" 
+           src="/images/argilas/Bianca-3.png" 
+           alt="Argila Bianca – bloco de 10kg"
+           class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" 
+           loading="lazy" decoding="async" />
+    </a>
+
+    <p class="text-sm text-[var(--secondary-color)] my-4">
+      Temp. 800-1240°C • Torno / Modelagem / Beliscão
+    </p>
+
+    <footer class="mt-auto flex items-center justify-between">
+      <a href="/pages/bianca.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Bianca">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Bianca via WhatsApp">Comprar</a>
+    </footer>
+  </div>
+</article>
+
+<script>
+  // Carrossel simples: troca automática entre duas imagens
+  document.addEventListener("DOMContentLoaded", () => {
+    const img = document.getElementById("img-bianca");
+    const imagens = [
+      "/images/argilas/Bianca-3.png",
+      "/images/argilas/Bianca-2.png"
+    ];
+    let index = 0;
+
+    setInterval(() => {
+      index = (index + 1) % imagens.length;
+      img.classList.add("opacity-0");
+      setTimeout(() => {
+        img.src = imagens[index];
+        img.classList.remove("opacity-0");
+      }, 500);
+    }, 3500);
+  });
+</script>
+
+<style>
+  #img-bianca { transition: opacity 0.6s ease; }
+  #img-bianca.opacity-0 { opacity: 0; }
+</style>
+
+<!-- Creme -->
+<article class="argila produto" data-categorias="massas argilas" data-tags="media torno" id="card-creme">
+  <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
+    <header class="mb-3">
+      <h3 class="text-xl font-semibold">
+        <a href="/pages/creme.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Creme">Creme</a>
+      </h3>
+      <p class="text-sm text-[color:rgba(0,0,0,.6)]">
+        <a href="/pages/creme.html" class="hover:underline" aria-label="Ver descrição completa da argila Creme">Cor cremosa | Lisa | Versátil</a>
+      </p>
+    </header>
+
+    <a href="/pages/creme.html" aria-label="Abrir página de detalhes da argila Creme" class="block relative">
+      <img id="img-creme" src="/images/argilas/Creme.png" alt="Argila Creme – bloco de 10kg"
+           class="w-full h-44 object-cover rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    </a>
+
+    <p class="text-sm text-[var(--secondary-color)] my-4">800°–1300°C • Torno / Modelagem</p>
+
+    <footer class="mt-auto flex items-center justify-between">
+      <a href="/pages/creme.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Creme">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Creme via WhatsApp">Comprar</a>
+    </footer>
+  </div>
+</article>
+
+<!-- Tabaco -->
+<article class="argila produto" data-categorias="massas argilas" data-tags="media torno escultura" id="card-tabaco">
+  <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
+    <header class="mb-3">
+      <h3 class="text-xl font-semibold">
+        <a href="/pages/tabaco.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Tabaco">Tabaco</a>
+      </h3>
+      <p class="text-sm text-[color:rgba(0,0,0,.6)]">
+        <a href="/pages/tabaco.html" class="hover:underline" aria-label="Ver descrição completa da argila Tabaco">Base tabaco | Versátil</a>
+      </p>
+    </header>
+
+    <a href="/pages/tabaco.html" aria-label="Abrir página de detalhes da argila Tabaco" class="block relative">
+      <img id="img-tabaco" src="/images/argilas/Tabaco-2.png" alt="Argila Tabaco – bloco de 10kg"
+           class="w-full h-44 object-cover rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    </a>
+
+    <p class="text-sm text-[var(--secondary-color)] my-4">800°–1240°C • Torno / Modelagem / Escultura</p>
+
+    <footer class="mt-auto flex items-center justify-between">
+      <a href="/pages/tabaco.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Tabaco">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Tabaco via WhatsApp">Comprar</a>
+    </footer>
+  </div>
+</article>
+
+<!-- Terracota -->
+<article class="argila produto" data-categorias="massas argilas" data-tags="baixa escultura" id="card-terracota">
+  <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
+    <header class="mb-3">
+      <h3 class="text-xl font-semibold">
+        <a href="/pages/terracota.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Terracota">Terracota</a>
+      </h3>
+      <p class="text-sm text-[color:rgba(0,0,0,.6)]">
+        <a href="/pages/terracota.html" class="hover:underline" aria-label="Ver descrição completa da argila Terracota">Vermelha | Plasticidade | Escultura</a>
+      </p>
+    </header>
+
+    <a href="/pages/terracota.html" aria-label="Abrir página de detalhes da argila Terracota" class="block relative">
+      <img id="img-terracota" src="/images/argilas/Terracota-1.png" alt="Argila Terracota – bloco de 10kg"
+           class="w-full h-44 object-cover rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    </a>
+
+    <p class="text-sm text-[var(--secondary-color)] my-4">800-1240 • Escultura / Placas</p>
+
+    <footer class="mt-auto flex items-center justify-between">
+      <a href="/pages/terracota.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Terracota">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Terracota via WhatsApp">Comprar</a>
+    </footer>
+  </div>
+</article>
+
+<!-- Marfim -->
+<article class="argila produto" data-categorias="massas argilas" data-tags="media torno" id="card-marfim">
+  <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
+    <header class="mb-3">
+      <h3 class="text-xl font-semibold">
+        <a href="/pages/marfim.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Marfim">Marfim</a>
+      </h3>
+      <p class="text-sm text-[color:rgba(0,0,0,.6)]">
+        <a href="/pages/marfim.html" class="hover:underline" aria-label="Ver descrição completa da argila Marfim">Clara | Lisa</a>
+      </p>
+    </header>
+
+    <a href="/pages/marfim.html" aria-label="Abrir página de detalhes da argila Marfim" class="block relative">
+      <img id="img-marfim" src="/images/argilas/Marfim.png" alt="Argila Marfim – bloco de 10kg"
+           class="w-full h-44 object-cover rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    </a>
+
+    <p class="text-sm text-[var(--secondary-color)] my-4">900°–1300°C • Torno / Modelagem</p>
+
+    <footer class="mt-auto flex items-center justify-between">
+      <a href="/pages/marfim.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Marfim">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Marfim via WhatsApp">Comprar</a>
+    </footer>
+  </div>
+</article>
+
+<!-- Preta (baixa) -->
+<article class="argila produto" data-categorias="massas argilas" data-tags="baixa escultura" id="card-preta-baixa">
+  <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
+    <header class="mb-3">
+      <h3 class="text-xl font-semibold">
+        <a href="/pages/preta_baixa.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Preta (baixa)">Preta (baixa)</a>
+      </h3>
+      <p class="text-sm text-[color:rgba(0,0,0,.6)]">
+        <a href="/pages/preta_baixa.html" class="hover:underline" aria-label="Ver descrição completa da argila Preta (baixa)">Base escura | Efeito rústico</a>
+      </p>
+    </header>
+
+    <a href="/pages/preta_baixa.html" aria-label="Abrir página de detalhes da argila Preta (baixa)" class="block relative">
+      <img id="img-preta" src="/images/argilas/Preta-1.png" alt="Argila Preta de baixa temperatura – bloco de 10kg"
+           class="w-full h-44 object-cover rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    </a>
+
+    <p class="text-sm text-[var(--secondary-color)] my-4">Baixa temperatura 800-1000 • Escultura / Placas</p>
+
+    <footer class="mt-auto flex items-center justify-between">
+      <a href="/pages/preta_baixa.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Preta (baixa)">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Preta (baixa) via WhatsApp">Comprar</a>
+    </footer>
+  </div>
+</article>
+
+<style>
+  .carousel-fade { transition: opacity .6s ease; }
+  .is-fading { opacity: 0; }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const carrosseis = [
+      { id: "img-creme",    imagens: ["/images/argilas/Creme.png",     "/images/argilas/Creme1.png"] },
+      { id: "img-tabaco",   imagens: ["/images/argilas/Tabaco-2.png",  "/images/argilas/Tabaco-3.png"] },
+      { id: "img-terracota",imagens: ["/images/argilas/Terracota-1.png","/images/argilas/Terracota-2.png"] },
+      { id: "img-marfim",   imagens: ["/images/argilas/Marfim.png",    "/images/argilas/Marfim-2.png"] },
+      { id: "img-preta",    imagens: ["/images/argilas/Preta-1.png",   "/images/argilas/Preta-Baixa.png"] }
+    ];
+    const intervalo = 3500;
+
+    carrosseis.forEach(({ id, imagens }) => {
+      const el = document.getElementById(id);
+      if (!el || !imagens || imagens.length < 2) return;
+
+      let i = 0;
+      setInterval(() => {
+        i = (i + 1) % imagens.length;
+        el.classList.add("is-fading");
+        setTimeout(() => {
+          el.src = imagens[i];
+          el.classList.remove("is-fading");
+        }, 500);
+      }, intervalo);
+    });
+  });
+</script>
+
+<p id="filter-empty-message" class="col-span-full py-8 text-center text-sm text-[var(--secondary-color)]" role="status" aria-live="polite" hidden>
+  <span id="empty-text">Nenhuma argila cadastrada para este filtro.</span>
+  <a hidden id="consulta-esponjas" class="underline" href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20as%20esponjas%20dispon%C3%ADveis.">Consultar esponjas pelo WhatsApp</a>
+</p>
+
+</main>
+
+
+
+  <!-- CTA secundário -->
+  <section class="container-main py-10">
+    <div class="bg-white rounded-2xl p-6 md:p-8 shadow-smooth flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h2 class="text-2xl text-[var(--tertiary-color)] font-extrabold">Conheça outros tons (Encomenda) </h2>
+        <p class="text-[var(--secondary-color)] mt-1"> Qualidade das Massas Ceramicas Pascoal. Fale conosco.</p>
+      </div>
+      <div class="flex gap-3">
+        <a href="https://wa.me/5521998898984" class="rounded-full bg-[var(--tertiary-color)] text-white px-5 py-3 font-semibold shadow-smooth hover:bg-[var(--secondary-color)]">Fale conosco</a>
+        <a href="/pages/argilas.html" class="rounded-full bg-white text-[var(--tertiary-color)] px-5 py-3 border border-[var(--secondary-color)] hover:bg-[var(--primary-color)]/20">Tabela/cores/resultado por temperatura</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (estilo compatível com o index) -->
+<section id="faq" class="container-main py-12">
+  <div class="max-w-3xl mx-auto">
+    <header class="mb-6">
+      <h2 class="text-2xl sm:text-3xl font-semibold text-[var(--tertiary-color)]">Perguntas frequentes</h2>
+      <p class="mt-2 text-[var(--secondary-color)]">
+        Tudo o que você precisa para escolher sua <strong>massa cerâmica</strong>, preparar a superfície e decorar com segurança
+        (engobes, underglaze, cera, resist, esgrafito e mais).
+      </p>
+    </header>
+
+    <div class="space-y-3">
+      <!-- 1 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth open:shadow">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Qual a diferença entre faiança (baixa), grés (massa cerâmica) e porcelana?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Faiança (≈ 1.040–1.160 °C) é mais porosa e realça cores vivas; grés (≈ 1.200–1.280 °C) tem baixa absorção e alta resistência;
+          porcelana (≈ 1.220–1.300+ °C) é de alta pureza, maior retração e pode ser translúcida.
+        </div>
+      </details>
+
+      <!-- 2 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Como escolher a massa ideal para torno, placas e escultura?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Torno: massas plásticas e lisas (menos chamote). Placas/escultura: massas com chamote para estabilidade.
+          Bases claras preservam cores “limpas”; vermelha/escura fecham a paleta.
+        </div>
+      </details>
+
+      <!-- 3 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            O que são cones e como se relacionam com a temperatura de queima?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Cones medem “calor acumulado” (temperatura + tempo). Ex.: cone 06 ≈ 999 °C (baixa), cone 6 ≈ 1.222 °C (média/alta), cone 10 ≈ 1.300 °C (alta).
+        </div>
+      </details>
+
+      <!-- 4 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Quando usar argila com chamote?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Em placas, escultura e peças grandes: aumenta estabilidade, reduz trincas/empeno e melhora a secagem.
+          Para torno fino, prefira pouca ou nenhuma chamote.
+        </div>
+      </details>
+
+      <!-- 5 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Como preparar a superfície para engobe/underglaze sem descascar?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Aplique em ponto de couro ou biscoito limpo; remova poeira, evite gordura e ajuste viscosidade.
+          Camadas finas e uniformes aderem melhor.
+        </div>
+      </details>
+
+      <!-- 6 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Qual a diferença entre engobe, underglaze e slip colorido?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Engobe/slip é barbotina pigmentada (mais corpo de argila); underglaze é formulação estável para detalhes e camadas finas sob esmalte.
+        </div>
+      </details>
+
+      <!-- 7 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Esgrafito: qual o ponto ideal da peça e da camada colorida?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Melhor em ponto de couro firme, com 1–3 camadas já assentadas. Use ferramentas afiadas e limpe rebarbas para linhas nítidas.
+        </div>
+      </details>
+
+      <!-- 8 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Técnicas de resist (cera/fitas): quando e como aplicar?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Aplique sobre biscoito limpo; deixe secar bem antes do esmalte. A cera bloqueia esmalte em bordas/fundos e cria grafismos com engobes.
+        </div>
+      </details>
+
+      <!-- 9 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Como evitar trincas na secagem e no biscoito?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Espessura uniforme, união com barbotina no couro, secagem lenta/à sombra e viradas periódicas.
+          No biscoito, subidas moderadas e patamar para expulsar água.
+        </div>
+      </details>
+
+      <!-- 10 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Biscoito: qual faixa prática e por quê?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Geralmente 900–1000 °C: elimina água/químicos sem vitrificar demais, deixando a peça receptiva ao esmalte e mais resistente ao manuseio.
+        </div>
+      </details>
+
+      <!-- 11 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Oxidação x redução: muda a cor e a maturação da massa?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Sim. Em redução (gás/madeira), óxidos e corantes reagem diferente, alterando cor do corpo e esmalte. Verifique se sua massa tolera redução.
+        </div>
+      </details>
+
+      <!-- 12 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Retração e absorção: como medir sem complicação?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Faça tiras de 100 mm; meça úmido/seco/queimado e calcule a variação. Absorção: pese seco, ferva/mergulhe, pese úmido e compute o ganho (%) de água.
+        </div>
+      </details>
+
+      <!-- 13 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Compatibilidade esmalte × massa: como testar rápido?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Tira de teste com 1–3 demãos; observe crazing (trinca fina) e shivering (lascar). Ajuste espessura, curva ou escolha outro esmalte.
+        </div>
+      </details>
+
+      <!-- 14 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Como a cor da massa influencia o resultado dos esmaltes?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Bases claras deixam cores “puras”; vermelhas/pretas escurecem e alteram matiz. Sempre teste o mesmo esmalte em massas diferentes.
+        </div>
+      </details>
+
+      <!-- 15 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Underglaze em biscoito ou em couro: qual a melhor escolha?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Em couro: integração forte ao corpo, ideal para esgrafito. Em biscoito: controle de cor e detalhes finos. Ajuste diluição e tempo entre camadas.
+        </div>
+      </details>
+
+      <!-- 16 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Máscaras e estênceis: qual sequência evita borrões?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Aplique camada fina, remova o estêncil quando “apagar o brilho úmido”. Se for esmaltar, sele a área com demão fina antes.
+        </div>
+      </details>
+
+      <!-- 17 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Como planejar a curva de queima para reduzir empenos?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Subidas moderadas, patamares em 100–200 °C e na inversão do quartzo (~573 °C), resfriamento controlado e suporte plano para placas.
+        </div>
+      </details>
+
+      <!-- 18 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            O que considerar para peças utilitárias (contato com alimento)?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Baixa absorção (vitrificação), esmaltes estáveis na temperatura de uso e ausência de crazing visível após ciclos térmicos.
+        </div>
+      </details>
+
+      <!-- 19 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Por que algumas massas “sugam” o esmalte e outras não?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Depende do ponto de maturação e da absorção do corpo. Ajuste densidade/viscosidade do esmalte, tempo de imersão e temperatura de queima.
+        </div>
+      </details>
+
+      <!-- 20 -->
+      <details class="group bg-white rounded-2xl border border-[color:rgba(0,0,0,.06)] p-5 shadow-smooth">
+        <summary class="flex cursor-pointer items-center justify-between list-none">
+          <span class="text-base font-medium text-[var(--secondary-color)]">
+            Como ler a tabela do fabricante sem se enganar?
+          </span>
+          <span class="ml-4 inline-flex h-6 w-6 items-center justify-center rounded-full border border-[color:rgba(0,0,0,.15)] text-[color:rgba(0,0,0,.6)] transition group-open:rotate-45">+</span>
+        </summary>
+        <div class="mt-4 text-[var(--text-color)] text-sm">
+          Trate como referência: há variações por lote, posição do provete e curva. Confirme com cones e com seus próprios testes.
+        </div>
+      </details>
+    </div>
+
+    <!-- CTA da FAQ -->
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="https://wa.me/5521998898984?text=Tenho%20d%C3%BAvidas%20sobre%20argilas%20e%20decora%C3%A7%C3%A3o" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 rounded-full px-5 py-3 bg-[var(--tertiary-color)] text-white font-semibold hover:bg-[var(--secondary-color)]">
+        WhatsApp
+      </a>
+      <a href="/pages/produtos.html?categoria=argilas"
+         class="inline-flex items-center rounded-full px-5 py-3 bg-white text-[var(--tertiary-color)] border font-semibold hover:bg-[var(--primary-color)]/20">
+        Ver catálogo de argilas
+      </a>
+    </div>
+  </div>
+</section>
+
+    
+<!-- Footer -->
+<footer class="py-12">
+  <div class="container-main">
+    <!-- Cartão escuro (bordô) que contém tudo -->
+    <div class="bg-[var(--text-color)] text-[var(--background-color)] rounded-3xl p-8">
+
+      <!-- Colunas -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-[1.0625rem] font-semibold mb-2 text-[var(--primary-color)]">Ceramaker</h3>
+          <p class="text-[0.80rem] opacity-90">Argilas e ferramentas especiais para ceramistas.</p>
+          <p class="text-[0.60rem] opacity-70 mt-4">© <span id="year"></span> Ceramaker. Todos os direitos reservados.</p>
+        </div>
+
+        <div>
+          <h3 class="text-[1.0625rem] font-semibold mb-2 text-[var(--primary-color)]">Links Rápidos</h3>
+          <a href="/pages/produtos.html#catalogo" class="text-[0.85rem] hover:underline block">Produtos</a>
+          <a href="/pages/comprar/comocomprar.html" class="text-[0.85rem] hover:underline block">Como Funciona</a>
+          <a href="/pages/sobre/sobre.html" class="text-[0.85rem] hover:underline block">Sobre Nós</a>
+          <a href="#contato" class="text-[0.85rem] hover:underline block">Contato</a>
+        </div>
+
+        <div>
+          <h3 class="text-[1.0625rem] font-semibold mb-2 text-[var(--primary-color)]">Produtos</h3>
+          <a href="/pages/produtos.html?categoria=massas" class="text-[0.80rem] hover:underline block">Argilas / Massas cerâmicas</a>
+          <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20os%20carimbos%20dispon%C3%ADveis%20na%20Ceramaker." class="text-[0.80rem] hover:underline block">Carimbos</a>
+          <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20os%20rolos%20texturizados%20dispon%C3%ADveis%20na%20Ceramaker." class="text-[0.80rem] hover:underline block">Rolos Texturizados</a>
+          <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20os%20cortadores%20dispon%C3%ADveis%20na%20Ceramaker." class="text-[0.80rem] hover:underline block">Cortadores</a>
+        </div>
+
+        <div id="contato">
+          <h3 class="text-[1.0625rem] font-semibold mb-2 text-[var(--primary-color)]">Contatos</h3>
+          <a href="https://wa.me/5521998898984" class="text-[0.70rem] flex items-center gap-2 hover:underline" target="_blank" rel="noopener">📱 WhatsApp</a>
+          <a href="https://www.instagram.com/studioceramaker/" class="text-[0.70rem] flex items-center gap-2 hover:underline" target="_blank" rel="noopener">📷 Instagram @studioceramaker</a>
+          <a href="mailto:studioceramaker@gmail.com" class="text-[0.70rem] flex items-center gap-2 hover:underline">studioceramaker@gmail.com</a>
+          <div class="text-[0.70rem] flex items-center gap-2">Volta Redonda/RJ</div>
+        </div>
+      </div>
+
+      <!-- Texto final centralizado (sem linha) -->
+     <p class="mt-6 text-center text-[1rem] font-semibold text-[var(--primary-color)]">
+  Desenvolvido com ❤️ para ceramistas apaixonados
+</p>
+    </div>
+  </div>
+</footer>
+
+  <!-- Scripts -->
+  <script>
+    const categorias = [...document.querySelectorAll('[data-categoria]')];
+    const filtros = document.getElementById('filtros-argila');
+    const chips = [...filtros.querySelectorAll('[data-filter]')];
+    const cards = [...document.querySelectorAll('article[data-categorias]')];
+    function atualizar(){
+      const params = new URLSearchParams(location.search);
+      const categoria = categorias.find(a=>a.dataset.categoria===params.get('categoria'))?.dataset.categoria || '';
+      filtros.hidden = !['massas','argilas'].includes(categoria);
+      const filtro = filtros.hidden ? '' : chips.find(b=>b.dataset.filter===params.get('filtro'))?.dataset.filter || '';
+      categorias.forEach(a=>{
+        if(a.dataset.categoria===categoria) a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current');
+      });
+      chips.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filtro)));
+      cards.forEach(card=>{
+        const grupos = card.dataset.categorias.split(' ');
+        const tags = (card.dataset.tags || '').split(' ');
+        card.hidden = !!((categoria && !grupos.includes(categoria)) || (filtro && !tags.includes(filtro)));
+      });
+      document.getElementById('filter-empty-message').hidden = cards.some(c=>!c.hidden);
+      document.getElementById('empty-text').textContent = categoria==='esponjas' ? 'Ainda não há esponjas no catálogo. ' : 'Nenhuma argila cadastrada para este filtro.';
+      document.getElementById('consulta-esponjas').hidden = categoria!=='esponjas';
+    }
+    function navegar(url){
+      if(url.href!==location.href) history.pushState(null,'',url);
+      atualizar();
+    }
+    categorias.forEach(a=>a.addEventListener('click',e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+      e.preventDefault();
+      navegar(new URL(a.href));
+    }));
+    chips.forEach(b=>b.addEventListener('click',()=>{
+      const url = new URL(location.href);
+      if(b.dataset.filter)url.searchParams.set('filtro',b.dataset.filter);
+      else url.searchParams.delete('filtro');
+      url.hash='catalogo';
+      navegar(url);
+    }));
+    window.addEventListener('popstate',atualizar);
+    atualizar();
+
+    // Year update is last so an unexpected failure cannot block filter setup.
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+  </script>
+  <script>
+  // Acessibilidade: permite abrir/fechar com Enter/Espaço no <summary>
+  document.querySelectorAll('#faq details > summary').forEach((sum) => {
+    sum.setAttribute('role','button');
+    sum.setAttribute('tabindex','0');
+    sum.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        sum.parentElement.open = !sum.parentElement.open;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
