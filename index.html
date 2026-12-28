@@ -7,9 +7,9 @@
 <meta content="massas cerâmicas, argilas profissionais, ferramentas para cerâmica, carimbos, rolos texturizados, cortadores, Ceramaker, Volta Redonda" name="keywords"/>
 <meta content="#ebe5d9" name="theme-color"/>
 <link href="https://ceramaker.com.br/" rel="canonical"/>
-<link href="https://ceramaker.com.br/favicon.ico" rel="icon" type="image/x-icon"/>
-<link href="https://ceramaker.com.br/images/favicon.png" rel="apple-touch-icon"/>
-<link href="/images/favicon.png" rel="icon" type="image/png"/>
+<link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+<link rel="icon" href="/images/favicon.png" type="image/png"/>
+<link rel="apple-touch-icon" href="/images/favicon.png"/>
 <meta content="website" property="og:type"/>
 <meta content="https://ceramaker.com.br/" property="og:url"/>
 <meta content="Ceramaker — Massas Cerâmicas e Ferramentas Criativas" property="og:title"/>
@@ -22,18 +22,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "",
-    "url": "https://.com.br",
-    "logo": "https://.com.br/Logo.png",
-    "sameAs": [
-      "https://www.instagram.com/cerammaker",
-      "https://www.facebook.com/cerammaker"
-    ]
-  }
-  </script>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://ceramaker.com.br/#website",
+      "url": "https://ceramaker.com.br/",
+      "name": "Ceramaker",
+      "publisher": {
+        "@id": "https://ceramaker.com.br/#organization"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://ceramaker.com.br/#organization",
+      "name": "Ceramaker",
+      "url": "https://ceramaker.com.br/",
+      "logo": "https://ceramaker.com.br/Logo.png",
+      "description": "Massas cerâmicas Pascoal e ferramentas criativas para ceramistas.",
+      "telephone": "+5521998898984",
+      "email": "studioceramaker@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua João Haasis, 37 - Eucaliptal",
+        "addressLocality": "Volta Redonda",
+        "addressRegion": "RJ",
+        "postalCode": "27263-110",
+        "addressCountry": "BR"
+      },
+      "sameAs": [
+        "https://www.instagram.com/studiocerammaker/"
+      ]
+    }
+  ]
+}
+</script>
 <style>
   /* Variáveis, normalização e tipografia */
 
@@ -1911,29 +1935,6 @@
 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.149-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.123-.272-.198-.57-.347"></path>
 </svg>
 </a>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Ceramaker",
-    "image": "https://ceramaker.com.br/Logo.png",
-    "description": "Massas cerâmicas Pascoal e ferramentas criativas para ceramistas.",
-    "url": "https://ceramaker.com.br",
-    "telephone": "+5521998898984",
-    "email": "studioceramaker@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Volta Redonda",
-      "addressRegion": "RJ",
-      "addressCountry": "BR"
-    },
-    "sameAs": [
-      "https://instagram.com/cerammaker",
-      "https://wa.me/5521998898984"
-    ],
-    "priceRange": "$$"
-  }
-  </script>
 <script>
     const menuButton = document.querySelector(".menu-toggle");
     const mobileMenu = document.getElementById("menu-mobile");
