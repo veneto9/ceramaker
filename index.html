@@ -1757,6 +1757,35 @@
 #como-chegar .button{width:100%;text-align:center;white-space:normal}
 @media(max-width:650px){#como-chegar .acoes-local{max-width:none}}
 </style>
+<style>
+#avaliacoes{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(20px,3vw,40px);padding:clamp(22px,3vw,36px);background:white;border-radius:var(--radius-md);box-shadow:0 12px 32px #44291512;color:#692e26;margin-bottom:14px}
+#avaliacoes [hidden]{display:none}
+#avaliacoes h2{font:700 1.08rem Lato,sans-serif;display:flex;align-items:center;gap:10px;margin:0}
+#avaliacoes .estrelas{display:flex;align-items:center;gap:12px;margin:10px 0;line-height:1.1}
+#avaliacoes strong{font-size:2.65rem}
+#avaliacoes .estrelas span{color:#e6a523;letter-spacing:2px;font-size:1.38rem}
+#avaliacoes small,#avaliacoes figcaption{color:#615b4e;font-size:.9rem}
+#avaliacoes .relatos{display:grid;padding-left:clamp(20px,3vw,40px);border-left:1px solid #e6dbcf}
+#avaliacoes figure{grid-area:1/1;margin:0}
+#avaliacoes figure[hidden]{display:block;visibility:hidden}
+#avaliacoes blockquote{margin:0 0 8px;font:500 1.23rem/1.4 "Playfair Display",Georgia,serif}
+#avaliacoes figcaption{font-weight:700}
+#avaliacoes .controles{display:flex;align-items:center;gap:10px;font-size:.82rem;margin-top:12px}
+#avaliacoes button{font:1.45rem/1 Lato,sans-serif;background:#f7f3ec;color:#692e26;cursor:pointer;border:none;border-radius:50%;height:36px;width:36px}
+#avaliacoes button:last-child{width:auto;border-radius:20px;padding:0 12px;font:700 .8rem Lato,sans-serif}
+#avaliacoes button:hover{background:#ebe5d9}
+#avaliacoes .links-google{display:grid;gap:10px;text-align:center}
+#avaliacoes .button{font-size:.94rem}
+@media(max-width:900px){
+#avaliacoes{grid-template-columns:auto 1fr}
+#avaliacoes .links-google{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+#avaliacoes,#avaliacoes .links-google{grid-template-columns:1fr}
+#avaliacoes .relatos{padding:18px 0 0;border:0;border-top:1px solid #e6dbcf}
+#avaliacoes .nota{text-align:center}
+#avaliacoes h2,#avaliacoes .estrelas,#avaliacoes .controles{justify-content:center}}
+@media(prefers-reduced-motion:no-preference){#avaliacoes figure:not([hidden]){animation:entrada-avaliacao .4s ease-out}@keyframes entrada-avaliacao{from{opacity:0}to{opacity:1}}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -1782,7 +1811,7 @@
 <a href="/pages/cursos/cursos.html">Cursos</a>
 <a href="#contato">Contato</a>
 </nav>
-<a class="header-cta" href="https://lista.mercadolivre.com.br/_CustId_201993222" rel="noopener" target="_blank">Nossa loja</a>
+<a class="header-cta" href="https://lista.mercadolivre.com.br/_CustId_201993222" rel="noopener" target="_blank">Loja no Mercado Livre</a>
 <button aria-controls="menu-mobile" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" type="button">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24">
 <path d="M4 7h16M4 12h16M4 17h16"></path>
@@ -1796,7 +1825,7 @@
 <a href="/pages/comprar/comocomprar.html">Como comprar</a>
 <a href="/pages/cursos/cursos.html">Cursos</a>
 <a href="#contato">Contato</a>
-<a href="https://lista.mercadolivre.com.br/_CustId_201993222" rel="noopener" target="_blank">Nossa loja</a>
+<a href="https://lista.mercadolivre.com.br/_CustId_201993222" rel="noopener" target="_blank">Loja no Mercado Livre</a>
 </div>
 </nav>
 </div>
@@ -1842,18 +1871,68 @@
 </div>
 </div>
 </section>
+<section class="container" id="avaliacoes" aria-labelledby="titulo-avaliacoes">
+  <div class="nota">
+    <h2 id="titulo-avaliacoes"><img src="https://www.gstatic.com/images/branding/product/1x/googleg_48dp.png" alt="" width="26" height="26">Avaliações no Google</h2>
+    <div class="estrelas" aria-label="Nota 5,0 de 5"><strong>5,0</strong> <span aria-hidden="true">★★★★★</span></div>
+    <small>6 avaliações em <time datetime="2026-12-28">28/12/2026</time></small>
+  </div>
+  <div class="relatos" role="group" aria-label="Trechos de avaliações de clientes">
+    <figure><blockquote>“Gostei muito dos cortadores e da argila que comprei.”</blockquote><figcaption>Katia Guimarães</figcaption></figure>
+    <figure hidden><blockquote>“Excelente atendimento. Cordial e rápido.”</blockquote><figcaption>FernandaM Moreira</figcaption></figure>
+    <figure hidden><blockquote>“ótima experiência de uso! indico muito.”</blockquote><figcaption>Isabelly lorrayne Lorrayne</figcaption></figure>
+    <div class="controles" hidden>
+      <button type="button" aria-label="Avaliação anterior">‹</button>
+      <span>1 de 3</span>
+      <button type="button" aria-label="Próxima avaliação">›</button>
+      <button type="button">Pausar</button>
+    </div>
+  </div>
+  <div class="links-google">
+    <a class="button button-primary" href="https://www.google.com/maps/place/Ceramaker/data=!4m8!3m7!1s0x9e99c8e85d3161:0x968cc5fcfb2d09b4!8m2!3d-22.5236189!4d-44.1182865!9m1!1b1!16s%2Fg%2F11ykq9yqjy" target="_blank" rel="noopener noreferrer">Ver avaliações no Google</a>
+    <a class="button button-secondary" href="https://g.page/r/CbQJLfv8xYyWEBE/review" target="_blank" rel="noopener noreferrer">Avaliar a Ceramaker</a>
+  </div>
+</section>
+<script>
+(() => {
+  const card = document.querySelector('#avaliacoes');
+  const items = card.querySelectorAll('figure');
+  const controls = card.querySelector('.controles');
+  const [prev,next,toggle] = controls.querySelectorAll('button');
+  let current = 0;
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setPause(value) {
+    paused = value;
+    toggle.textContent = paused ? 'Reproduzir' : 'Pausar';
+  }
+  function move(delta) {
+    items[current].hidden = true;
+    current = (current + delta + items.length) % items.length;
+    items[current].hidden = false;
+    controls.querySelector('span').textContent = (current+1)+' de '+items.length;
+  }
+  controls.hidden = false;
+  setPause(paused);
+  prev.onclick = () => {setPause(true); move(-1)};
+  next.onclick = () => {setPause(true); move(1)};
+  toggle.onclick = () => setPause(!paused);
+  setInterval(() => {
+    if (!paused && !document.hidden && !card.matches(':hover')) move(1);
+  }, 7000);
+})();
+</script>
 <section aria-labelledby="titulo-principal" class="hero">
 <div class="container">
 <div class="hero-panel hero-panel-simple">
 <div class="hero-copy">
 <h2 class="hero-title hero-title-simple" id="titulo-principal">
-        Visite nossa loja ou fale diretamente conosco.
+        Compre no Mercado Livre ou fale com o ateliê.
       </h2>
 <p class="hero-text hero-text-simple">
-        Conheça as massas cerâmicas e ferramentas disponíveis ou tire suas dúvidas pelo WhatsApp.
+        A Ceramaker é um ateliê de cerâmica em Volta Redonda. Para tirar dúvidas sobre argilas e ferramentas ou combinar uma retirada, fale conosco pelo WhatsApp.
       </p>
 <div class="hero-actions">
-<a class="button button-primary" href="https://lista.mercadolivre.com.br/_CustId_201993222" rel="noopener" target="_blank">Acesse nossa loja</a>
+<a class="button button-primary" href="https://lista.mercadolivre.com.br/_CustId_201993222" rel="noopener" target="_blank">Loja no Mercado Livre</a>
 <a class="button button-secondary" href="https://wa.me/5521998898984?text=Ol%C3%A1!%20Quero%20conhecer%20os%20produtos%20Ceramaker" rel="noopener" target="_blank">Falar no WhatsApp</a>
 </div>
 </div>
@@ -1878,7 +1957,7 @@
 </section>
 
 <section class="container" id="como-chegar" aria-labelledby="local-titulo">
-<div><h2 id="local-titulo">Como chegar à Ceramaker</h2>
+<div><h2 id="local-titulo">Como chegar ao ateliê da Ceramaker</h2>
 <p><strong>Rua João Haasis, 37 · Eucaliptal</strong><br>Volta Redonda – RJ</p>
 </div>
 <div class="acoes-local">
