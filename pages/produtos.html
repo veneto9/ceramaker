@@ -757,36 +757,43 @@ document.addEventListener('DOMContentLoaded', () => {
   ]
 };
   const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const grupos = [];
+  function preparar(g) {
+    const indice = (g.atual + 1) % g.lista.length;
+    const foto = new Image();
+    foto.src = g.lista[indice][0];
+    g.proxima = foto;
+    g.indice = indice;
+  }
   for (const [id, lista] of Object.entries(fotos)) {
     const img = document.getElementById(id);
     if (!img || lista.length < 2) continue;
-    const card = img.closest('article');
-    let atual = 0, trocando = false;
-    setInterval(async () => {
-      if (reduzir.matches || document.hidden || card.hidden || trocando) return;
-      const area = img.getBoundingClientRect();
-      if (area.bottom < 0 || area.top > innerHeight) return;
-      trocando = true;
-      const proxima = (atual + 1) % lista.length;
-      const [src, alt] = lista[proxima];
-      const foto = new Image();
-      foto.src = src;
-      try {
-        await foto.decode();
-        if (card.hidden || document.hidden || reduzir.matches) return;
-        img.classList.add('troca');
-        await new Promise(resolve => setTimeout(resolve, 500));
-        img.src = src;
-        img.alt = alt;
-        atual = proxima;
-      } catch {
-        // Mantém a foto atual se a próxima não carregar.
-      } finally {
-        img.classList.remove('troca');
-        trocando = false;
-      }
-    }, 3500);
+    const g = {img, lista, atual: 0};
+    grupos.push(g);
+    if (!reduzir.matches) preparar(g);
   }
+  // Um único relógio mantém o ritmo da Bianca em todas as fileiras.
+  let emTroca = false;
+  setInterval(() => {
+    if (document.hidden || reduzir.matches || emTroca) return;
+    const prontos = grupos.filter(g => {
+      if (!g.proxima || (g.proxima.complete && !g.proxima.naturalWidth)) preparar(g);
+      return g.proxima.complete && g.proxima.naturalWidth > 0;
+    });
+    emTroca = true;
+    for (const g of prontos) g.img.classList.add('troca');
+    setTimeout(() => {
+      for (const g of prontos) {
+        g.atual = g.indice;
+        const [src, alt] = g.lista[g.atual];
+        g.img.src = src;
+        g.img.alt = alt;
+        g.img.classList.remove('troca');
+        preparar(g);
+      }
+      emTroca = false;
+    }, 500);
+  }, 3500);
 });
 </script>
 
