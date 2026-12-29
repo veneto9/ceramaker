@@ -238,6 +238,13 @@
     .about-end svg{width:20px;height:20px}
     @media(max-width:767px){.cm-about{width:calc(100% - 24px);gap:24px;padding:24px 0}.about-values{grid-template-columns:1fr}.about-values article{padding:20px}.about-hero p{font-size:16px}}
 
+      .cm-about .about-hero{padding:8px 0 0}
+    .cm-about .about-hero h1{margin:0}
+    .about-history{display:grid;gap:20px}
+    .about-history > h2{text-align:center;font-size:clamp(28px,4vw,36px);margin:0}
+    .about-history .about-story{padding:clamp(20px,4vw,36px)}
+    .about-history .about-story p{max-width:76ch}
+    @media(max-width:767px){.about-history{gap:16px}}
   </style>
 
   <!-- Schema.org -->
@@ -292,29 +299,24 @@
 </header>
 
 <main id="main-content" class="cm-about">
-  <section class="about-hero">
-    <h1>Nossa História</h1>
-    <p>Onde a argila encontra a tecnologia e o fazer manual ganha novas possibilidades.</p>
-    <span aria-hidden="true"></span>
-  </section>
-  <section class="about-story" aria-label="História da Ceramaker">
-    <p>A Ceramaker nasceu de um encontro improvável entre dois mundos: tecnologia e argila. Durante anos vivi entre gestão, salas de aula, pesquisa e linguagem de programação, enquanto o desejo de criar com as mãos crescia em silêncio. A cerâmica chegou primeiro como curiosidade, depois virou paixão, ofício e parte central da minha rotina.</p>
-    <p>No ateliê, percebi que muitas dificuldades do dia a dia não eram falta de talento, mas falta de ferramentas adequadas: cortadores que não respeitavam o desenho, texturas repetitivas e massas cerâmicas difíceis de acessar na região.</p>
-    <p>A Ceramaker começa justamente aí: em respostas práticas para problemas reais da bancada da minha casa.</p>
-    <hr>
-    <p>Cada carimbo, rolo ou cortador que oferecemos surgiu de uma necessidade do próprio ateliê. Antes de chegar ao catálogo, passa por testes de aplicação, resistência e qualidade de acabamento.</p>
-    <p>Nesse processo, descobrimos também novas possibilidades de modelagem personalizada por meio da impressão 3D.</p>
-  </section>
-  <section class="about-mission">
+  <section class="about-hero"><h1>Quem somos?</h1></section>
+<section class="about-mission">
     <h2>Nossa missão</h2>
     <p>Democratizar o acesso a matérias-primas e ferramentas de qualidade para ceramistas que querem produzir mais e melhor, sem abrir mão da autoria.</p>
   </section>
-  <section class="about-values" aria-label="Propósito e modo de trabalho">
+<section class="about-values" aria-label="Propósito e modo de trabalho">
     <article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><h2>Propósito</h2><p>Tornar a vida de quem trabalha com argila mais simples, previsível e criativa, com produtos que atendam às necessidades do dia a dia.</p></article>
     <article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L15 12l-3-3z"/></svg><h2>Como trabalhamos</h2><p>Desenhamos, testamos e ajustamos nossas ferramentas no próprio ateliê. A experiência dos ceramistas orienta nosso aprimoramento.</p></article>
-    <article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v2"/></svg><h2>Para quem é</h2><p>Ceramistas iniciantes, profissionais, professores, estudantes e ateliês de diferentes portes.</p></article>
+    <article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v2"/></svg><h2>Público-alvo</h2><p>Ceramistas iniciantes, profissionais, professores, estudantes e ateliês de diferentes portes.</p></article>
   </section>
-  <section class="about-end">
+<div class="about-history"><h2 id="about-story-title">Nossa História</h2><section class="about-story" aria-labelledby="about-story-title">
+    <p>A Ceramaker nasceu de um encontro improvável entre dois mundos: tecnologia e argila. Durante anos vivi entre gestão, salas de aula, pesquisa e linguagem de programação, enquanto o desejo de criar com as mãos crescia em silêncio. A cerâmica chegou primeiro como curiosidade, depois virou paixão, ofício e parte central da minha rotina.</p>
+    <p>No ateliê, percebi que muitas dificuldades do dia a dia não eram falta de talento, mas falta de ferramentas adequadas: cortadores que não respeitavam o desenho, texturas repetitivas e massas cerâmicas difíceis de acessar na região.</p>
+    <p>A Ceramaker começa justamente aí: em respostas práticas para problemas reais da bancada da minha casa.</p>
+    <p>Cada carimbo, rolo ou cortador que oferecemos surgiu de uma necessidade do próprio ateliê. Antes de chegar ao catálogo, passa por testes de aplicação, resistência e qualidade de acabamento.</p>
+    <p>Nesse processo, descobrimos também novas possibilidades de modelagem personalizada por meio da impressão 3D.</p>
+  </section></div>
+<section class="about-end">
     <h2>Obrigado por escolher a Ceramaker!</h2>
     <a href="https://www.instagram.com/studioceramaker/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg>@studioceramaker</a>
   </section>
