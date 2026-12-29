@@ -1789,6 +1789,39 @@
 #avaliacoes h2,#avaliacoes .estrelas,#avaliacoes .controles{justify-content:center}}
 @media(prefers-reduced-motion:no-preference){#avaliacoes figure:not([hidden]){animation:entrada-avaliacao .4s ease-out}@keyframes entrada-avaliacao{from{opacity:0}to{opacity:1}}}
 </style>
+<style>
+  .apresentacao .section-title {
+    color: var(--brown);
+    text-wrap: balance;
+  }
+  .apresentacao .benefits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .apresentacao .benefit-card { min-width: 0; }
+  .apresentacao .benefit-card p { text-wrap: balance; }
+  @media (max-width: 760px) {
+    .apresentacao .section-heading { margin-bottom: 16px; }
+    .apresentacao .section-title { font-size: clamp(1.3rem, 5.2vw, 1.7rem); }
+    .apresentacao .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .apresentacao .benefit-card { padding: 13px 8px; }
+    .apresentacao .benefit-icon { width: 50px; height: 50px; margin-bottom: 7px; }
+    .apresentacao .benefit-icon svg { width: 38px; height: 38px; }
+    .apresentacao .benefit-card h2 { font-size: clamp(.9rem, 3.85vw, 1rem); text-wrap: balance; }
+    .apresentacao .benefit-card p { font-size: .83rem; margin-top: 5px; line-height: 1.35; }
+    .apresentacao .benefit-card:first-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 14px;
+      align-content: center;
+      padding: 14px clamp(14px, 5vw, 30px);
+      text-align: left;
+    }
+    .apresentacao .benefit-card:first-child .benefit-icon {
+      grid-row: 1 / 3; align-self: center; margin: 0; width: 58px; height: 58px;
+    }
+    .apresentacao .benefit-card:first-child svg { width: 44px; height: 44px; }
+    .apresentacao .benefit-card:first-child h2 { font-size: 1.12rem; }
+  }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -1834,42 +1867,56 @@
 </div>
 </header>
 <main id="conteudo-principal">
-<section aria-labelledby="oferecemos-titulo" class="section">
+<section aria-labelledby="oferecemos-titulo" class="section apresentacao">
 <div class="container">
 <div class="section-heading">
-<span class="eyebrow">O que oferecemos</span>
-<h1 class="section-title" id="oferecemos-titulo">Produtos que facilitam e ampliam a prática da cerâmica.</h1>
-<p class="section-description">
-                      </p>
+<span class="eyebrow">Conheça a Ceramaker</span>
+<h1 class="section-title" id="oferecemos-titulo">Materiais e ferramentas para criar cerâmica do seu jeito.</h1>
 </div>
 <div class="benefits-grid">
 <article class="benefit-card">
-<div class="benefit-icon">
-<img alt="" decoding="async" height="72" loading="lazy" onerror="this.onerror=null;this.src='/Logo.png'" src="/images/ui/oferecemos-inovacao.png" width="72"/>
+<div class="benefit-icon" aria-hidden="true">
+<svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#743411" stroke-width="1.9" stroke-linejoin="round">
+  <path fill="#cd7025" d="M6 35 30 25 58 31 58 48 34 59 6 53Z"/>
+  <path fill="#f4a43e" d="M6 35 30 25 58 31 34 42Z"/>
+  <path fill="#a34c1b" d="M34 42 58 31V48L34 59Z"/>
+  <path fill="#f0bb78" d="M13 15 33 6 53 11V29L33 38 13 33Z"/>
+  <path fill="#fff2d7" d="M13 15 33 6 53 11 33 20Z"/>
+  <path fill="#d99546" d="M33 20 53 11V29L33 38Z"/>
+</svg>
 </div>
-<h2>Inovação aplicada</h2>
-<p>Tecnologia que facilita seu processo criativo.</p>
+<h2>Massas cerâmicas</h2>
+<p>Cores, texturas e faixas de queima.</p>
 </article>
 <article class="benefit-card">
-<div class="benefit-icon">
-<img alt="" decoding="async" height="72" loading="lazy" onerror="this.onerror=null;this.src='/Logo.png'" src="/images/ui/oferecemos-ceramica.png" width="72"/>
+<div class="benefit-icon" aria-hidden="true">
+<svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#602d12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16 26C15 21 7 16 7 11C7 2 26 2 26 11C26 16 19 21 19 26Z" stroke-width="2.7"/>
+  <rect x="13" y="26" width="9" height="33" rx="4.5" fill="#df8a27"/>
+  <path fill="#bcb0a0" d="M13 25H22V32H13Z"/>
+  <path d="M16 35V54" stroke="#ffcf63"/>
+  <path fill="#ed9d31" d="M38 57Q34 54 37 41L39 28Q40 17 53 5Q55 4 55 8L54 24Q53 27 48 30Q43 33 43 42L43 54Q43 60 38 57Z"/>
+  <path stroke="#ffdb7e" d="M41 28Q43 20 51 11"/>
+  <circle cx="49" cy="23" r="1.6" fill="#602d12" stroke="none"/>
+</svg>
 </div>
-<h2>Paixão pela cerâmica</h2>
-<p>Produtos criados e testados por ceramistas.</p>
+<h2>Ferramentas</h2>
+<p>Para modelar e dar acabamento.</p>
 </article>
 <article class="benefit-card">
-<div class="benefit-icon">
-<img alt="" decoding="async" height="72" loading="lazy" onerror="this.onerror=null;this.src='/Logo.png'" src="/images/ui/oferecemos-qualidade.png" width="72"/>
+<div class="benefit-icon" aria-hidden="true">
+<svg viewBox="0 0 64 64" width="44" height="44" stroke="#733314" stroke-width="2" stroke-linejoin="round" fill="#ef9f2e">
+  <rect x="6" y="5" width="52" height="54" rx="6"/>
+  <rect x="12" y="11" width="40" height="33" rx="2" fill="#fff5e4"/>
+  <path d="M12 18H52M6 45H58"/>
+  <path d="M26 14H38V21H26ZM29 21H35L32 26Z" fill="#ae5d2c"/>
+  <path fill="#c6602d" d="M26 29H38C32 35 45 36 38 41H26C19 36 32 35 26 29Z"/>
+  <path d="M16 41H48" stroke-linecap="round"/>
+  <circle cx="32" cy="52" r="3.5" fill="#ba592b"/>
+</svg>
 </div>
-<h2>Qualidade consistente</h2>
-<p>Resultados uniformes que valorizam seu trabalho.</p>
-</article>
-<article class="benefit-card">
-<div class="benefit-icon">
-<img alt="" decoding="async" height="72" loading="lazy" onerror="this.onerror=null;this.src='/Logo.png'" src="/images/ui/oferecemos-personalizacao.png" width="72"/>
-</div>
-<h2>Personalização</h2>
-<p>Ferramentas adaptadas às necessidades do seu projeto.</p>
+<h2>Criação personalizada</h2>
+<p>Carimbos e cortadores em 3D.</p>
 </article>
 </div>
 </div>
