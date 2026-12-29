@@ -45,10 +45,8 @@
       "email": "studioceramaker@gmail.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Rua João Haasis, 37 - Eucaliptal",
         "addressLocality": "Volta Redonda",
         "addressRegion": "RJ",
-        "postalCode": "27263-110",
         "addressCountry": "BR"
       },
       "sameAs": [
@@ -1767,12 +1765,12 @@
 #avaliacoes .estrelas{display:flex;align-items:center;gap:12px;margin:10px 0;line-height:1.1}
 #avaliacoes strong{font-size:2.65rem}
 #avaliacoes .estrelas span{color:#e6a523;letter-spacing:2px;font-size:1.38rem}
-#avaliacoes small,#avaliacoes figcaption{color:#615b4e;font-size:.9rem}
+#avaliacoes small{color:#615b4e;font-size:.9rem}
 #avaliacoes .relatos{display:grid;padding-left:clamp(20px,3vw,40px);border-left:1px solid #e6dbcf}
-#avaliacoes figure{grid-area:1/1;margin:0}
+#avaliacoes figure{grid-area:2/1;margin:0}
 #avaliacoes figure[hidden]{display:block;visibility:hidden}
 #avaliacoes blockquote{margin:0 0 8px;font:500 1.23rem/1.4 "Playfair Display",Georgia,serif}
-#avaliacoes figcaption{font-weight:700}
+#avaliacoes .selecao{font-weight:700;color:var(--terracotta);margin:0 0 8px;font-size:.82rem}
 #avaliacoes .controles{display:flex;align-items:center;gap:10px;font-size:.82rem;margin-top:12px}
 #avaliacoes button{font:1.45rem/1 Lato,sans-serif;background:#f7f3ec;color:#692e26;cursor:pointer;border:none;border-radius:50%;height:36px;width:36px}
 #avaliacoes button:last-child{width:auto;border-radius:20px;padding:0 12px;font:700 .8rem Lato,sans-serif}
@@ -1790,6 +1788,10 @@
 @media(prefers-reduced-motion:no-preference){#avaliacoes figure:not([hidden]){animation:entrada-avaliacao .4s ease-out}@keyframes entrada-avaliacao{from{opacity:0}to{opacity:1}}}
 </style>
 <style>
+  .apresentacao .eyebrow { position:relative; top:-8px; }
+  .apresentacao .benefit-card { display:block; text-decoration:none; transition:box-shadow .2s, border-color .2s; }
+  .apresentacao .benefit-card:hover { border-color:#a6492e; box-shadow:0 8px 24px #692e261c; }
+  .apresentacao .benefit-card:focus-visible { outline:3px solid #a6492e; outline-offset:3px; }
   .apresentacao .section-title {
     color: var(--brown);
     text-wrap: balance;
@@ -1874,7 +1876,7 @@
 <h1 class="section-title" id="oferecemos-titulo">Materiais e ferramentas para criar cerâmica do seu jeito.</h1>
 </div>
 <div class="benefits-grid">
-<article class="benefit-card">
+<a class="benefit-card" href="/pages/massas-ceramicas.html">
 <div class="benefit-icon" aria-hidden="true">
 <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#743411" stroke-width="1.9" stroke-linejoin="round">
   <path fill="#cd7025" d="M6 35 30 25 58 31 58 48 34 59 6 53Z"/>
@@ -1887,8 +1889,8 @@
 </div>
 <h2>Massas cerâmicas</h2>
 <p>Cores, texturas e faixas de queima.</p>
-</article>
-<article class="benefit-card">
+</a>
+<a class="benefit-card" href="/pages/produtos.html?categoria=ferramentas#catalogo">
 <div class="benefit-icon" aria-hidden="true">
 <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="#602d12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M16 26C15 21 7 16 7 11C7 2 26 2 26 11C26 16 19 21 19 26Z" stroke-width="2.7"/>
@@ -1902,8 +1904,8 @@
 </div>
 <h2>Ferramentas</h2>
 <p>Para modelar e dar acabamento.</p>
-</article>
-<article class="benefit-card">
+</a>
+<a class="benefit-card" href="/pages/criacao-personalizada.html">
 <div class="benefit-icon" aria-hidden="true">
 <svg viewBox="0 0 64 64" width="44" height="44" stroke="#733314" stroke-width="2" stroke-linejoin="round" fill="#ef9f2e">
   <rect x="6" y="5" width="52" height="54" rx="6"/>
@@ -1917,7 +1919,7 @@
 </div>
 <h2>Criação personalizada</h2>
 <p>Carimbos e cortadores em 3D.</p>
-</article>
+</a>
 </div>
 </div>
 </section>
@@ -1929,11 +1931,11 @@
         Visite nossa loja ou fale diretamente conosco.
       </h2>
 <p class="hero-text hero-text-simple">
-        Conheça as massas cerâmicas e ferramentas disponíveis ou tire suas dúvidas pelo WhatsApp.
+        No catálogo, compare cores e faixas de queima das massas e veja para que serve cada ferramenta.
       </p>
 <div class="hero-actions">
 <a class="button button-primary" href="https://lista.mercadolivre.com.br/_CustId_201993222" rel="noopener" target="_blank">Loja no Mercado Livre</a>
-<a class="button button-secondary" href="https://wa.me/5521998898984?text=Ol%C3%A1!%20Quero%20conhecer%20os%20produtos%20Ceramaker" rel="noopener" target="_blank">Falar no WhatsApp</a>
+<a class="button button-secondary" href="/pages/produtos.html#catalogo">Ver produtos</a>
 </div>
 </div>
 <div class="hero-visual hero-visual-simple">
@@ -1957,12 +1959,12 @@
 </section>
 
 <section class="container" id="como-chegar" aria-labelledby="local-titulo">
-<div><h2 id="local-titulo">Como chegar ao ateliê da Ceramaker</h2>
-<p><strong>Rua João Haasis, 37 · Eucaliptal</strong><br>Volta Redonda – RJ</p>
+<div><h2 id="local-titulo">Como chegar:</h2>
+<p>Volta Redonda/RJ</p>
 </div>
 <div class="acoes-local">
-<a class="button button-primary" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=lRMBEbWNNw8sCcVNmjJ9fg&amp;heading=185.87&amp;pitch=2.04&amp;fov=40" target="_blank" rel="noopener noreferrer">Ver fachada no Street View</a>
-<a class="button button-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua%20Jo%C3%A3o%20Haasis%2C%2037%2C%20Eucaliptal%2C%20Volta%20Redonda%2C%20RJ%2C%2027263-110%2C%20Brasil" target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps</a>
+<a class="button button-primary" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=lRMBEbWNNw8sCcVNmjJ9fg&amp;heading=185.87&amp;pitch=2.04&amp;fov=40" target="_blank" rel="noopener noreferrer">Localização</a>
+<a class="button button-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=-22.5236189%2C-44.1182865" target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps</a>
 </div>
 </section>
 <section class="container" id="avaliacoes" aria-labelledby="titulo-avaliacoes">
@@ -1972,9 +1974,10 @@
     <small>6 avaliações em <time datetime="2026-12-28">28/12/2026</time></small>
   </div>
   <div class="relatos" role="group" aria-label="Trechos de avaliações de clientes">
-    <figure><blockquote>“Gostei muito dos cortadores e da argila que comprei.”</blockquote><figcaption>Katia Guimarães</figcaption></figure>
-    <figure hidden><blockquote>“Excelente atendimento. Cordial e rápido.”</blockquote><figcaption>FernandaM Moreira</figcaption></figure>
-    <figure hidden><blockquote>“ótima experiência de uso! indico muito.”</blockquote><figcaption>Isabelly lorrayne Lorrayne</figcaption></figure>
+    <p class="selecao">Trechos de avaliações de 5 estrelas</p>
+    <figure data-estrelas="5"><blockquote>“Gostei muito dos cortadores e da argila que comprei.”</blockquote></figure>
+    <figure hidden data-estrelas="5"><blockquote>“Excelente atendimento. Cordial e rápido.”</blockquote></figure>
+    <figure hidden data-estrelas="5"><blockquote>“ótima experiência de uso! indico muito.”</blockquote></figure>
     <div class="controles" hidden>
       <button type="button" aria-label="Avaliação anterior">‹</button>
       <span>1 de 3</span>
@@ -1990,7 +1993,10 @@
 <script>
 (() => {
   const card = document.querySelector('#avaliacoes');
-  const items = card.querySelectorAll('figure');
+  const items = card.querySelectorAll('figure[data-estrelas="5"]');
+  card.querySelectorAll('figure').forEach(el => { el.hidden = el !== items[0]; });
+  if (!items.length) card.querySelector('.relatos').hidden = true;
+  if (items.length < 2) return;
   const controls = card.querySelector('.controles');
   const [prev,next,toggle] = controls.querySelectorAll('button');
   let current = 0;
@@ -2006,6 +2012,7 @@
     controls.querySelector('span').textContent = (current+1)+' de '+items.length;
   }
   controls.hidden = false;
+  move(0);
   setPause(paused);
   prev.onclick = () => {setPause(true); move(-1)};
   next.onclick = () => {setPause(true); move(1)};
