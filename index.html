@@ -1767,13 +1767,12 @@
 #avaliacoes .estrelas span{color:#e6a523;letter-spacing:2px;font-size:1.38rem}
 #avaliacoes small{color:#615b4e;font-size:.9rem}
 #avaliacoes .relatos{display:grid;padding-left:clamp(20px,3vw,40px);border-left:1px solid #e6dbcf}
-#avaliacoes figure{grid-area:2/1;margin:0}
+#avaliacoes figure{grid-area:1/1;margin:0}
 #avaliacoes figure[hidden]{display:block;visibility:hidden}
 #avaliacoes blockquote{margin:0 0 8px;font:500 1.23rem/1.4 "Playfair Display",Georgia,serif}
 #avaliacoes .selecao{font-weight:700;color:var(--terracotta);margin:0 0 8px;font-size:.82rem}
-#avaliacoes .controles{display:flex;align-items:center;gap:10px;font-size:.82rem;margin-top:12px}
+#avaliacoes .controles{grid-area:2/1;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:.82rem;margin-top:12px}
 #avaliacoes button{font:1.45rem/1 Lato,sans-serif;background:#f7f3ec;color:#692e26;cursor:pointer;border:none;border-radius:50%;height:36px;width:36px}
-#avaliacoes button:last-child{width:auto;border-radius:20px;padding:0 12px;font:700 .8rem Lato,sans-serif}
 #avaliacoes button:hover{background:#ebe5d9}
 #avaliacoes .links-google{display:grid;gap:10px;text-align:center}
 #avaliacoes .button{font-size:.94rem}
@@ -1784,7 +1783,7 @@
 #avaliacoes,#avaliacoes .links-google{grid-template-columns:1fr}
 #avaliacoes .relatos{padding:18px 0 0;border:0;border-top:1px solid #e6dbcf}
 #avaliacoes .nota{text-align:center}
-#avaliacoes h2,#avaliacoes .estrelas,#avaliacoes .controles{justify-content:center}}
+#avaliacoes h2,#avaliacoes .estrelas{justify-content:center}}
 @media(prefers-reduced-motion:no-preference){#avaliacoes figure:not([hidden]){animation:entrada-avaliacao .4s ease-out}@keyframes entrada-avaliacao{from{opacity:0}to{opacity:1}}}
 </style>
 <style>
@@ -1980,7 +1979,6 @@
       <button type="button" aria-label="Avaliação anterior">‹</button>
       <span>1 de 3</span>
       <button type="button" aria-label="Próxima avaliação">›</button>
-      <button type="button">Pausar</button>
     </div>
   </div>
   <div class="links-google">
@@ -1996,13 +1994,9 @@
   if (!items.length) card.querySelector('.relatos').hidden = true;
   if (items.length < 2) return;
   const controls = card.querySelector('.controles');
-  const [prev,next,toggle] = controls.querySelectorAll('button');
+  const [prev,next] = controls.querySelectorAll('button');
   let current = 0;
-  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function setPause(value) {
-    paused = value;
-    toggle.textContent = paused ? 'Reproduzir' : 'Pausar';
-  }
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function move(delta) {
     items[current].hidden = true;
     current = (current + delta + items.length) % items.length;
@@ -2011,12 +2005,10 @@
   }
   controls.hidden = false;
   move(0);
-  setPause(paused);
-  prev.onclick = () => {setPause(true); move(-1)};
-  next.onclick = () => {setPause(true); move(1)};
-  toggle.onclick = () => setPause(!paused);
+  prev.onclick = () => move(-1);
+  next.onclick = () => move(1);
   setInterval(() => {
-    if (!paused && !document.hidden && !card.matches(':hover')) move(1);
+    if (!reducedMotion.matches && !document.hidden && !card.matches(':hover') && !controls.matches(':focus-within')) move(1);
   }, 7000);
 })();
 </script>
