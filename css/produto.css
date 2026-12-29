@@ -1,0 +1,49 @@
+:root{--terra:#a6492e;--ink:#692e26;--muted:#615b4e}
+body{margin:0}main *{min-width:0;box-sizing:border-box}
+.intro,.duo{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.intro{padding-block:2.5rem 1.5rem}
+main h1,main h2,main h3{color:var(--terra);line-height:1.22}
+main h1{font-size:clamp(1.85rem,3vw,2.25rem);text-wrap:balance}
+main h2{font-size:1.5rem;margin-bottom:.8rem}
+main h3{font-size:1.25rem}
+.copy p,.panel p,.panel li{color:var(--muted)}
+.copy p{margin-top:.75rem}.copy .lead{font-size:1.125rem}
+.actions,.finish,.neighbors{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+.actions{margin-top:1.25rem}
+.actions a,.gallery button,.bar button,.close,.strip button{cursor:pointer;transition:background .2s,color .2s,transform .22s,box-shadow .2s}
+.actions a,.close{border-radius:3rem;background:var(--terra);color:white;padding:.75rem 1.25rem;font-weight:600;text-align:center;text-decoration:none}
+.actions a:hover,.close:hover{background:var(--muted);transform:translateY(-2px)}
+.actions .back{background:white;border:1px solid var(--muted);color:var(--terra)}
+.actions .back:hover,.bar button:hover{background:#fbefd1;color:var(--ink)}
+.actions .market{background:var(--ink)}.copy aside{font-size:.9rem;margin-top:.8rem}
+.copy aside a,.panel a,.neighbors a{text-decoration:underline;text-underline-offset:4px}
+.gallery,.panel{background:white;border-radius:1rem;padding:1.5rem;box-shadow:0 10px 25px -10px rgba(34,23,12,.25)}
+.panel{margin-bottom:1.5rem;overflow-wrap:anywhere}
+.panel li+li{margin-top:.4rem}.panel ul{padding-left:1.25rem;list-style:disc}.panel li::marker{color:var(--terra)}
+.gallery{padding:.75rem;overflow:hidden}
+.zoom{display:block;width:100%;position:relative;overflow:hidden;border-radius:.8rem;cursor:zoom-in!important}
+.zoom img{width:100%;height:clamp(16rem,28vw,21rem);object-fit:contain;transition:transform .5s}
+.zoom:hover img{transform:scale(1.055)}
+.zoom span{position:absolute;right:.4rem;bottom:.4rem;padding:.35rem .9rem;border-radius:2rem;background:#692e26eb;color:white;font-size:.8rem}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;text-align:center;font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.bar button{width:42px;height:42px;flex:none;font:28px/1 Arial;border-radius:50%;background:#f6f1e9;color:var(--ink)}
+.strip{display:flex;gap:.5rem;overflow-x:auto;padding:6px 3px;scrollbar-width:thin}
+.strip button{border:2px solid #ece6db;border-radius:.65rem;flex:0 0 64px;overflow:hidden}
+.strip button[aria-pressed=true]{border-color:var(--terra)}
+.strip img,.tools img{height:60px;width:100%;object-fit:contain}
+dialog{border:0;padding:1rem;border-radius:1rem;width:min(94vw,900px);margin:auto;background:white}
+dialog::backdrop{background:#231410cc}dialog img{height:68dvh;width:100%;object-fit:contain}
+.close{position:absolute;right:1rem;top:1rem;padding:.4rem 1rem}
+main :focus-visible,dialog :focus-visible{outline:3px solid #975532;outline-offset:2px}
+.finish,.neighbors{justify-content:space-between}.finish .actions{margin:0}.neighbors{padding:0 0 1rem}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tools li{display:grid;grid-template-columns:2ch 70px 1fr;align-items:center;gap:.75rem;font-size:.94rem}
+.tools b{color:var(--terra)}.tools button{cursor:zoom-in}
+.panel details{border-top:1px solid #ebe5d9;margin-top:1rem;padding-top:.8rem}.panel summary{cursor:pointer;font-weight:600}
+.scrolltable{overflow:auto}.scrolltable table{width:100%;font-size:.88rem}.scrolltable th,.scrolltable td{padding:.42rem;text-align:left;white-space:nowrap}
+.scrolltable thead{background:#f8f4ed}.scrolltable td{border-bottom:1px solid #ede7df}
+@media(max-width:767px){.intro,.duo,.tools{grid-template-columns:1fr;gap:1rem}.intro{padding-top:1.5rem}.panel{padding:1.15rem}.actions a{padding:.65rem 1rem;font-size:.9rem}.actions{gap:.5rem}.finish .actions{width:100%}.tools li{grid-template-columns:2ch 48px 1fr}.zoom img{height:15rem}}
+@media(prefers-reduced-motion:reduce){.zoom:hover img,.actions a:hover{transform:none}.zoom img,main *{transition:none!important}}
+header nav{flex-wrap:wrap;justify-content:center;margin-inline:.5rem}header img{max-width:42vw;object-fit:contain}footer{overflow-wrap:anywhere}
+main section.mb-6 h2{font-size:1.5rem}main .overflow-auto table{min-width:480px}.tools li+li{margin-top:0}
+@media(max-width:420px){header .container-main{gap:.3rem}header a[href^="https://wa.me"]{padding:.55rem .85rem;font-size:.9rem}.actions a{flex-grow:1}.neighbors{gap:1.2rem}}
