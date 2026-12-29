@@ -75,6 +75,19 @@
     "about":["massas cerâmicas","argilas","ferramentas","kits de modelagem"]
   }
   </script>
+<style>
+#main-content article.produto img { transition: opacity .6s ease; object-position: center; }
+#main-content article.produto img.troca {opacity:0}
+#main-content article.produto header {min-height:3rem}
+#main-content article.produto footer {gap:.4rem;flex-wrap:wrap}
+@media (min-width:640px) {
+ #main-content article.produto header {min-height:4.75rem}
+ #main-content article.produto>div>p {min-height:2.5rem}
+}
+@media (prefers-reduced-motion:reduce) {
+ #main-content article.produto img {transition:none}
+}
+</style>
 </head>
 <body class="antialiased">
 
@@ -144,247 +157,242 @@
 
 <main id="main-content" class="container-main py-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-<article class="produto" data-categorias="massas argilas ferramentas kits" id="card-kit-ferramentas-massa-escolar"><div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col"><header class="mb-3"><h3 class="text-xl font-semibold"><a class="text-[var(--tertiary-color)] hover:underline" href="/pages/kit-ferramentas-massa-escolar.html">Kit Ferramentas + Massa Cerâmica Pascoal Escolar — 2 kg</a></h3></header><a href="/pages/kit-ferramentas-massa-escolar.html"><img src="/images/kit-ferramentas-massa-escolar/foto-1.webp" alt="Kit Ferramentas + Massa Cerâmica Pascoal Escolar — 2 kg" class="w-full h-44 object-cover rounded-xl shadow mb-4" loading="lazy"></a><p class="text-sm text-[var(--secondary-color)] my-4">Massa Terracota e oito ferramentas para iniciação à cerâmica.</p><footer class="mt-auto flex items-center justify-between"><a href="/pages/kit-ferramentas-massa-escolar.html" class="text-[var(--tertiary-color)] hover:underline">Saiba mais</a><a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20de%20Kit%20Ferramentas%20%2B%20Massa%20Cer%C3%A2mica%20Pascoal%20Escolar%20%E2%80%94%202%20kg%20para%20compra%20direta%20com%20retirada%20presencial%20na%20Ceramaker." target="_blank" rel="noopener noreferrer" class="rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm">Comprar</a></footer></div></article>
-<article class="produto" data-categorias="massas argilas kits" id="card-kit-4-argilas"><div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col"><header class="mb-3"><h3 class="text-xl font-semibold"><a class="text-[var(--tertiary-color)] hover:underline" href="/pages/kit-4-argilas.html">Kit 4 Argilas Pascoal — 2 kg</a></h3></header><a href="/pages/kit-4-argilas.html"><img src="/images/kit-4-argilas/foto-1.webp" alt="Kit 4 Argilas Pascoal — 2 kg" class="w-full h-44 object-cover rounded-xl shadow mb-4" loading="lazy"></a><p class="text-sm text-[var(--secondary-color)] my-4">Quatro massas cerâmicas de 500 g cada.</p><footer class="mt-auto flex items-center justify-between"><a href="/pages/kit-4-argilas.html" class="text-[var(--tertiary-color)] hover:underline">Saiba mais</a><a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20de%20Kit%204%20Argilas%20Pascoal%20%E2%80%94%202%20kg%20para%20compra%20direta%20com%20retirada%20presencial%20na%20Ceramaker." target="_blank" rel="noopener noreferrer" class="rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm">Comprar</a></footer></div></article>
-<article class="produto" data-categorias="ferramentas kits esponjas" id="card-esponja-redonda"><div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col"><header class="mb-3"><h3 class="text-xl font-semibold"><a class="text-[var(--tertiary-color)] hover:underline" href="/pages/esponja-redonda.html">Esponja Redonda Amarela — 2 unidades</a></h3></header><a href="/pages/esponja-redonda.html"><img src="/images/esponja-redonda/foto-1.webp" alt="Esponja Redonda Amarela — 2 unidades" class="w-full h-44 object-cover rounded-xl shadow mb-4" loading="lazy"></a><p class="text-sm text-[var(--secondary-color)] my-4">Esponjas macias, flexíveis e absorventes.</p><footer class="mt-auto flex items-center justify-between"><a href="/pages/esponja-redonda.html" class="text-[var(--tertiary-color)] hover:underline">Saiba mais</a><a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20de%20Esponja%20Redonda%20Amarela%20%E2%80%94%202%20unidades%20para%20compra%20direta%20com%20retirada%20presencial%20na%20Ceramaker." target="_blank" rel="noopener noreferrer" class="rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm">Comprar</a></footer></div></article>
+<article class="produto" data-categorias="massas argilas ferramentas kits" id="card-kit-ferramentas-massa-escolar">
+  <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
+    <header class="mb-3">
+      <h3 class="text-xl font-semibold">
+        <a href="/pages/kit-ferramentas-massa-escolar.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Kit escolar Pascoal">Kit escolar Pascoal</a>
+      </h3>
+      <p class="text-sm text-[color:rgba(0,0,0,.6)]">
+        <a href="/pages/kit-ferramentas-massa-escolar.html" class="hover:underline" aria-label="Ver descrição — Kit escolar Pascoal">Terracota | 2 kg | 8 ferramentas</a>
+      </p>
+    </header>
 
-<!-- Kit de modelagem -->
+    <a href="/pages/kit-ferramentas-massa-escolar.html" aria-label="Abrir página — Kit escolar Pascoal" class="block relative">
+      <img id="img-kit-ferramentas-massa-escolar" src="/images/kit-ferramentas-massa-escolar/foto-1.webp" alt="Kit Ferramentas + Massa Cerâmica Pascoal Escolar — 2 kg — foto 1" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="eager" decoding="async">
+    </a>
+
+    <p class="text-sm text-[var(--secondary-color)] my-4">Massa e ferramentas para iniciar na modelagem manual</p>
+
+    <footer class="mt-auto flex items-center justify-between">
+      <a href="/pages/kit-ferramentas-massa-escolar.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Kit escolar Pascoal">Saiba mais</a>
+      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20de%20Kit%20Ferramentas%20%2B%20Massa%20Cer%C3%A2mica%20Pascoal%20Escolar%20%E2%80%94%202%20kg%20para%20compra%20direta%20com%20retirada%20presencial%20na%20Ceramaker." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Kit escolar Pascoal">Comprar</a>
+    </footer>
+  </div>
+</article>
+
+<article class="produto" data-categorias="massas argilas kits" id="card-kit-4-argilas">
+  <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
+    <header class="mb-3">
+      <h3 class="text-xl font-semibold">
+        <a href="/pages/kit-4-argilas.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Kit 4 Argilas Pascoal">Kit 4 Argilas Pascoal</a>
+      </h3>
+      <p class="text-sm text-[color:rgba(0,0,0,.6)]">
+        <a href="/pages/kit-4-argilas.html" class="hover:underline" aria-label="Ver descrição — Kit 4 Argilas Pascoal">4 porções de 500 g | 2 kg</a>
+      </p>
+    </header>
+
+    <a href="/pages/kit-4-argilas.html" aria-label="Abrir página — Kit 4 Argilas Pascoal" class="block relative">
+      <img id="img-kit-4-argilas" src="/images/kit-4-argilas/foto-1.webp" alt="Kit 4 Argilas Pascoal — 2 kg — foto 1" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="eager" decoding="async">
+    </a>
+
+    <p class="text-sm text-[var(--secondary-color)] my-4">Marfim, Terracota, Bruna e Caffè para modelagem e testes de queima</p>
+
+    <footer class="mt-auto flex items-center justify-between">
+      <a href="/pages/kit-4-argilas.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Kit 4 Argilas Pascoal">Saiba mais</a>
+      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20de%20Kit%204%20Argilas%20Pascoal%20%E2%80%94%202%20kg%20para%20compra%20direta%20com%20retirada%20presencial%20na%20Ceramaker." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Kit 4 Argilas Pascoal">Comprar</a>
+    </footer>
+  </div>
+</article>
+
+<article class="produto" data-categorias="ferramentas kits esponjas" id="card-esponja-redonda">
+  <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
+    <header class="mb-3">
+      <h3 class="text-xl font-semibold">
+        <a href="/pages/esponja-redonda.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Esponja redonda amarela">Esponja redonda amarela</a>
+      </h3>
+      <p class="text-sm text-[color:rgba(0,0,0,.6)]">
+        <a href="/pages/esponja-redonda.html" class="hover:underline" aria-label="Ver descrição — Esponja redonda amarela">Macia | Flexível | Absorvente</a>
+      </p>
+    </header>
+
+    <a href="/pages/esponja-redonda.html" aria-label="Abrir página — Esponja redonda amarela" class="block relative">
+      <img id="img-esponja-redonda" src="/images/esponja-redonda/foto-1.webp" alt="Esponja Redonda Amarela — 2 unidades — foto 1" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="eager" decoding="async">
+    </a>
+
+    <p class="text-sm text-[var(--secondary-color)] my-4">2 unidades • Alisamento e controle da umidade</p>
+
+    <footer class="mt-auto flex items-center justify-between">
+      <a href="/pages/esponja-redonda.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Esponja redonda amarela">Saiba mais</a>
+      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20de%20Esponja%20Redonda%20Amarela%20%E2%80%94%202%20unidades%20para%20compra%20direta%20com%20retirada%20presencial%20na%20Ceramaker." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Esponja redonda amarela">Comprar</a>
+    </footer>
+  </div>
+</article>
+
 <article class="produto" data-categorias="ferramentas kits" id="card-kit-modelagem-8-pecas">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/kit-modelagem-8-pecas.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes do kit de modelagem com 8 peças">Kit de modelagem com 8 peças</a>
+        <a href="/pages/kit-modelagem-8-pecas.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Kit de modelagem">Kit de modelagem</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/kit-modelagem-8-pecas.html" class="hover:underline" aria-label="Ver descrição completa do kit de modelagem com 8 peças">Ferramentas | Kit</a>
+        <a href="/pages/kit-modelagem-8-pecas.html" class="hover:underline" aria-label="Ver descrição — Kit de modelagem">8 peças | Ferramentas</a>
       </p>
     </header>
 
-    <a href="/pages/kit-modelagem-8-pecas.html" aria-label="Abrir página de detalhes do kit de modelagem com 8 peças" class="block relative">
-      <img id="img-kit-modelagem-8-pecas" 
-           src="/images/kit-modelagem-8-pecas/conjunto.webp" 
-           alt="Kit de modelagem e exemplos de uso"
-           class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" 
-           loading="eager" decoding="async" />
+    <a href="/pages/kit-modelagem-8-pecas.html" aria-label="Abrir página — Kit de modelagem" class="block relative">
+      <img id="img-kit-modelagem-8-pecas" src="/images/kit-modelagem-8-pecas/conjunto.webp" alt="Kit completo na bancada" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
-    <p class="text-sm text-[var(--secondary-color)] my-4">
-      Corte, modelagem, desbaste e acabamento
-    </p>
+    <p class="text-sm text-[var(--secondary-color)] my-4">Corte, modelagem, desbaste e acabamento</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/kit-modelagem-8-pecas.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a kit de modelagem com 8 peças">Saiba mais</a>
-      <a href="https://wa.me/5521998898984?text=Ol%C3%A1!%20Gostaria%20de%20comprar%20o%20kit%20de%20modelagem%20com%208%20pe%C3%A7as." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar kit de modelagem com 8 peças via WhatsApp">Comprar</a>
+      <a href="/pages/kit-modelagem-8-pecas.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Kit de modelagem">Saiba mais</a>
+      <a href="https://wa.me/5521998898984?text=Ol%C3%A1!%20Gostaria%20de%20comprar%20o%20kit%20de%20modelagem%20com%208%20pe%C3%A7as." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Kit de modelagem">Comprar</a>
     </footer>
   </div>
 </article>
 
-<script>
-  // Carrossel simples: troca automática entre as fotos do kit
-  document.addEventListener("DOMContentLoaded", () => {
-    const img = document.getElementById("img-kit-modelagem-8-pecas");
-    const imagens = [
-      "/images/kit-modelagem-8-pecas/conjunto.webp",
-      "/images/kit-modelagem-8-pecas/modelagem.webp",
-      "/images/kit-modelagem-8-pecas/acabamento.webp"
-    ];
-    let index = 0;
-
-    setInterval(() => {
-      if (img.closest("article").hidden || document.hidden) return;
-      index = (index + 1) % imagens.length;
-      img.classList.add("opacity-0");
-      setTimeout(() => {
-        img.src = imagens[index];
-        img.classList.remove("opacity-0");
-      }, 500);
-    }, 3500);
-  });
-</script>
-
-<!-- Bianca -->
 <article class="argila produto" data-categorias="massas argilas" data-tags="baixa torno" id="card-bianca">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/bianca.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Bianca">Bianca</a>
+        <a href="/pages/bianca.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Bianca">Bianca</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/bianca.html" class="hover:underline" aria-label="Ver descrição completa da argila Bianca">Base clara | Lisa | Versátil</a>
+        <a href="/pages/bianca.html" class="hover:underline" aria-label="Ver descrição — Bianca">Base clara | Lisa | Versátil</a>
       </p>
     </header>
 
-    <a href="/pages/bianca.html" aria-label="Abrir página de detalhes da argila Bianca" class="block relative">
-      <img id="img-bianca" 
-           src="/images/argilas/Bianca-3.png" 
-           alt="Argila Bianca – bloco de 10kg"
-           class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" 
-           loading="lazy" decoding="async" />
+    <a href="/pages/bianca.html" aria-label="Abrir página — Bianca" class="block relative">
+      <img id="img-bianca" src="/images/argilas/Bianca-3.png" alt="Argila Bianca – bloco de 10kg" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
-    <p class="text-sm text-[var(--secondary-color)] my-4">
-      Temp. 800-1240°C • Torno / Modelagem / Beliscão
-    </p>
+    <p class="text-sm text-[var(--secondary-color)] my-4">Temp. 800-1240°C • Torno / Modelagem / Beliscão</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/bianca.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Bianca">Saiba mais</a>
-      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Bianca via WhatsApp">Comprar</a>
+      <a href="/pages/bianca.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Bianca">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Bianca">Comprar</a>
     </footer>
   </div>
 </article>
 
-<script>
-  // Carrossel simples: troca automática entre duas imagens
-  document.addEventListener("DOMContentLoaded", () => {
-    const img = document.getElementById("img-bianca");
-    const imagens = [
-      "/images/argilas/Bianca-3.png",
-      "/images/argilas/Bianca-2.png"
-    ];
-    let index = 0;
-
-    setInterval(() => {
-      index = (index + 1) % imagens.length;
-      img.classList.add("opacity-0");
-      setTimeout(() => {
-        img.src = imagens[index];
-        img.classList.remove("opacity-0");
-      }, 500);
-    }, 3500);
-  });
-</script>
-
-<style>
-  #img-bianca { transition: opacity 0.6s ease; }
-  #img-bianca.opacity-0 { opacity: 0; }
-</style>
-
-<!-- Creme -->
 <article class="argila produto" data-categorias="massas argilas" data-tags="media torno" id="card-creme">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/creme.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Creme">Creme</a>
+        <a href="/pages/creme.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Creme">Creme</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/creme.html" class="hover:underline" aria-label="Ver descrição completa da argila Creme">Cor cremosa | Lisa | Versátil</a>
+        <a href="/pages/creme.html" class="hover:underline" aria-label="Ver descrição — Creme">Cor cremosa | Lisa | Versátil</a>
       </p>
     </header>
 
-    <a href="/pages/creme.html" aria-label="Abrir página de detalhes da argila Creme" class="block relative">
-      <img id="img-creme" src="/images/argilas/Creme.png" alt="Argila Creme – bloco de 10kg"
-           class="w-full h-44 object-cover rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    <a href="/pages/creme.html" aria-label="Abrir página — Creme" class="block relative">
+      <img id="img-creme" src="/images/argilas/Creme.png" alt="Argila Creme – bloco de 10kg" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
-    <p class="text-sm text-[var(--secondary-color)] my-4">800°–1300°C • Torno / Modelagem</p>
+    <p class="text-sm text-[var(--secondary-color)] my-4">Temp. 800–1300 °C • Torno / Modelagem</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/creme.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Creme">Saiba mais</a>
-      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Creme via WhatsApp">Comprar</a>
+      <a href="/pages/creme.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Creme">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Creme">Comprar</a>
     </footer>
   </div>
 </article>
 
-<!-- Tabaco -->
 <article class="argila produto" data-categorias="massas argilas" data-tags="media torno escultura" id="card-tabaco">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/tabaco.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Tabaco">Tabaco</a>
+        <a href="/pages/tabaco.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Tabaco">Tabaco</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/tabaco.html" class="hover:underline" aria-label="Ver descrição completa da argila Tabaco">Base tabaco | Versátil</a>
+        <a href="/pages/tabaco.html" class="hover:underline" aria-label="Ver descrição — Tabaco">Base tabaco | Versátil</a>
       </p>
     </header>
 
-    <a href="/pages/tabaco.html" aria-label="Abrir página de detalhes da argila Tabaco" class="block relative">
-      <img id="img-tabaco" src="/images/argilas/Tabaco-2.png" alt="Argila Tabaco – bloco de 10kg"
-           class="w-full h-44 object-cover rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    <a href="/pages/tabaco.html" aria-label="Abrir página — Tabaco" class="block relative">
+      <img id="img-tabaco" src="/images/argilas/Tabaco-2.png" alt="Argila Tabaco – bloco de 10kg" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
-    <p class="text-sm text-[var(--secondary-color)] my-4">800°–1240°C • Torno / Modelagem / Escultura</p>
+    <p class="text-sm text-[var(--secondary-color)] my-4">Temp. 800–1240 °C • Torno / Modelagem / Escultura</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/tabaco.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Tabaco">Saiba mais</a>
-      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Tabaco via WhatsApp">Comprar</a>
+      <a href="/pages/tabaco.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Tabaco">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Tabaco">Comprar</a>
     </footer>
   </div>
 </article>
 
-<!-- Terracota -->
 <article class="argila produto" data-categorias="massas argilas" data-tags="baixa escultura" id="card-terracota">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/terracota.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Terracota">Terracota</a>
+        <a href="/pages/terracota.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Terracota">Terracota</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/terracota.html" class="hover:underline" aria-label="Ver descrição completa da argila Terracota">Vermelha | Plasticidade | Escultura</a>
+        <a href="/pages/terracota.html" class="hover:underline" aria-label="Ver descrição — Terracota">Vermelha | Plasticidade | Escultura</a>
       </p>
     </header>
 
-    <a href="/pages/terracota.html" aria-label="Abrir página de detalhes da argila Terracota" class="block relative">
-      <img id="img-terracota" src="/images/argilas/Terracota-1.png" alt="Argila Terracota – bloco de 10kg"
-           class="w-full h-44 object-cover rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    <a href="/pages/terracota.html" aria-label="Abrir página — Terracota" class="block relative">
+      <img id="img-terracota" src="/images/argilas/Terracota-1.png" alt="Argila Terracota – bloco de 10 kg" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
-    <p class="text-sm text-[var(--secondary-color)] my-4">800-1240 • Escultura / Placas</p>
+    <p class="text-sm text-[var(--secondary-color)] my-4">Temp. 800–1240 °C • Escultura / Placas</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/terracota.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Terracota">Saiba mais</a>
-      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Terracota via WhatsApp">Comprar</a>
+      <a href="/pages/terracota.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Terracota">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Terracota">Comprar</a>
     </footer>
   </div>
 </article>
 
-<!-- Marfim -->
 <article class="argila produto" data-categorias="massas argilas" data-tags="media torno" id="card-marfim">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/marfim.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Marfim">Marfim</a>
+        <a href="/pages/marfim.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Marfim">Marfim</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/marfim.html" class="hover:underline" aria-label="Ver descrição completa da argila Marfim">Clara | Lisa</a>
+        <a href="/pages/marfim.html" class="hover:underline" aria-label="Ver descrição — Marfim">Clara | Lisa</a>
       </p>
     </header>
 
-    <a href="/pages/marfim.html" aria-label="Abrir página de detalhes da argila Marfim" class="block relative">
-      <img id="img-marfim" src="/images/argilas/Marfim.png" alt="Argila Marfim – bloco de 10kg"
-           class="w-full h-44 object-cover rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    <a href="/pages/marfim.html" aria-label="Abrir página — Marfim" class="block relative">
+      <img id="img-marfim" src="/images/argilas/Marfim.png" alt="Argila Marfim – bloco de 10kg" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
-    <p class="text-sm text-[var(--secondary-color)] my-4">900°–1300°C • Torno / Modelagem</p>
+    <p class="text-sm text-[var(--secondary-color)] my-4">Temp. 900–1300 °C • Torno / Modelagem</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/marfim.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Marfim">Saiba mais</a>
-      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Marfim via WhatsApp">Comprar</a>
+      <a href="/pages/marfim.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Marfim">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Marfim">Comprar</a>
     </footer>
   </div>
 </article>
 
-<!-- Preta (baixa) -->
 <article class="argila produto" data-categorias="massas argilas" data-tags="baixa escultura" id="card-preta-baixa">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/preta_baixa.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Preta (baixa)">Preta (baixa)</a>
+        <a href="/pages/preta_baixa.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Preta (baixa)">Preta (baixa)</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/preta_baixa.html" class="hover:underline" aria-label="Ver descrição completa da argila Preta (baixa)">Base escura | Efeito rústico</a>
+        <a href="/pages/preta_baixa.html" class="hover:underline" aria-label="Ver descrição — Preta (baixa)">Base escura | Efeito rústico</a>
       </p>
     </header>
 
-    <a href="/pages/preta_baixa.html" aria-label="Abrir página de detalhes da argila Preta (baixa)" class="block relative">
-      <img id="img-preta" src="/images/argilas/Preta-1.png" alt="Argila Preta de baixa temperatura – bloco de 10kg"
-           class="w-full h-44 object-cover rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    <a href="/pages/preta_baixa.html" aria-label="Abrir página — Preta (baixa)" class="block relative">
+      <img id="img-preta" src="/images/argilas/Preta-1.png" alt="Argila Preta de baixa temperatura – bloco de 10 kg" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
-    <p class="text-sm text-[var(--secondary-color)] my-4">Baixa temperatura 800-1000 • Escultura / Placas</p>
+    <p class="text-sm text-[var(--secondary-color)] my-4">Temp. 800–1000 °C • Escultura / Placas</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/preta_baixa.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Preta (baixa)">Saiba mais</a>
-      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Preta (baixa) via WhatsApp">Comprar</a>
+      <a href="/pages/preta_baixa.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Preta (baixa)">Saiba mais</a>
+      <a href="https://wa.me/5521998898984" class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Preta (baixa)">Comprar</a>
     </footer>
   </div>
 </article>
@@ -393,182 +401,393 @@
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/bruna.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Bruna">Bruna</a>
+        <a href="/pages/bruna.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Bruna">Bruna</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/bruna.html" class="hover:underline" aria-label="Ver descrição completa da argila Bruna">Tons castanhos</a>
+        <a href="/pages/bruna.html" class="hover:underline" aria-label="Ver descrição — Bruna">Tons castanhos</a>
       </p>
     </header>
 
-    <a href="/pages/bruna.html" aria-label="Abrir página de detalhes da argila Bruna" class="block relative">
-      <img id="img-bruna" src="/images/argilas/bruna.png" alt="Embalagem de 10 kg de Bruna Pascoal"
-           class="w-full h-44 object-contain rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    <a href="/pages/bruna.html" aria-label="Abrir página — Bruna" class="block relative">
+      <img id="img-bruna" src="/images/argilas/bruna.png" alt="Embalagem de 10 kg de Bruna Pascoal" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
     <p class="text-sm text-[var(--secondary-color)] my-4">Pascoal • 10 kg • Amostras de queima</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/bruna.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Bruna">Saiba mais</a>
-      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Bruna%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Bruna via WhatsApp">Comprar</a>
+      <a href="/pages/bruna.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Bruna">Saiba mais</a>
+      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Bruna%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Bruna">Comprar</a>
     </footer>
   </div>
 </article>
+
 <article class="argila produto" data-categorias="massas argilas" data-tags="baixa media alta torno escultura" id="card-shoko">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/shoko.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Shoko">Shoko</a>
+        <a href="/pages/shoko.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Shoko">Shoko</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/shoko.html" class="hover:underline" aria-label="Ver descrição completa da argila Shoko">Tons de terra</a>
+        <a href="/pages/shoko.html" class="hover:underline" aria-label="Ver descrição — Shoko">Tons de terra</a>
       </p>
     </header>
 
-    <a href="/pages/shoko.html" aria-label="Abrir página de detalhes da argila Shoko" class="block relative">
-      <img id="img-shoko" src="/images/argilas/shoko.png" alt="Embalagem de 10 kg de Shoko Pascoal"
-           class="w-full h-44 object-contain rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    <a href="/pages/shoko.html" aria-label="Abrir página — Shoko" class="block relative">
+      <img id="img-shoko" src="/images/argilas/shoko.png" alt="Embalagem de 10 kg de Shoko Pascoal" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
     <p class="text-sm text-[var(--secondary-color)] my-4">Pascoal • 10 kg • Amostras de queima</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/shoko.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Shoko">Saiba mais</a>
-      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Shoko%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Shoko via WhatsApp">Comprar</a>
+      <a href="/pages/shoko.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Shoko">Saiba mais</a>
+      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Shoko%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Shoko">Comprar</a>
     </footer>
   </div>
 </article>
+
 <article class="argila produto" data-categorias="massas argilas" data-tags="baixa media alta torno escultura" id="card-caffe">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/caffe.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Caffè">Caffè</a>
+        <a href="/pages/caffe.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Caffè">Caffè</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/caffe.html" class="hover:underline" aria-label="Ver descrição completa da argila Caffè">Do avermelhado ao marrom</a>
+        <a href="/pages/caffe.html" class="hover:underline" aria-label="Ver descrição — Caffè">Do avermelhado ao marrom</a>
       </p>
     </header>
 
-    <a href="/pages/caffe.html" aria-label="Abrir página de detalhes da argila Caffè" class="block relative">
-      <img id="img-caffe" src="/images/argilas/caffe.png" alt="Embalagem de 10 kg de Caffè Pascoal"
-           class="w-full h-44 object-contain rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    <a href="/pages/caffe.html" aria-label="Abrir página — Caffè" class="block relative">
+      <img id="img-caffe" src="/images/argilas/caffe.png" alt="Embalagem de 10 kg de Caffè Pascoal" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
     <p class="text-sm text-[var(--secondary-color)] my-4">Pascoal • 10 kg • Amostras de queima</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/caffe.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Caffè">Saiba mais</a>
-      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Caff%C3%A8%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Caffè via WhatsApp">Comprar</a>
+      <a href="/pages/caffe.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Caffè">Saiba mais</a>
+      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Caff%C3%A8%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Caffè">Comprar</a>
     </footer>
   </div>
 </article>
+
 <article class="argila produto" data-categorias="massas argilas" data-tags="baixa media alta" id="card-porcelana">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/porcelana.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Porcelana">Porcelana</a>
+        <a href="/pages/porcelana.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Porcelana">Porcelana</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/porcelana.html" class="hover:underline" aria-label="Ver descrição completa da argila Porcelana">Base branca</a>
+        <a href="/pages/porcelana.html" class="hover:underline" aria-label="Ver descrição — Porcelana">Base branca</a>
       </p>
     </header>
 
-    <a href="/pages/porcelana.html" aria-label="Abrir página de detalhes da argila Porcelana" class="block relative">
-      <img id="img-porcelana" src="/images/argilas/porcelana.png" alt="Embalagem de 10 kg de Porcelana Pascoal"
-           class="w-full h-44 object-contain rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    <a href="/pages/porcelana.html" aria-label="Abrir página — Porcelana" class="block relative">
+      <img id="img-porcelana" src="/images/argilas/porcelana.png" alt="Embalagem de 10 kg de Porcelana Pascoal" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
     <p class="text-sm text-[var(--secondary-color)] my-4">Pascoal • 10 kg • Amostras de queima</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/porcelana.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Porcelana">Saiba mais</a>
-      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Porcelana%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Porcelana via WhatsApp">Comprar</a>
+      <a href="/pages/porcelana.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Porcelana">Saiba mais</a>
+      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Porcelana%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Porcelana">Comprar</a>
     </footer>
   </div>
 </article>
+
 <article class="argila produto" data-categorias="massas argilas" data-tags="baixa media alta torno escultura" id="card-branca-shiro">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/branca-shiro.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Branca Shiro">Branca Shiro</a>
+        <a href="/pages/branca-shiro.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Branca Shiro">Branca Shiro</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/branca-shiro.html" class="hover:underline" aria-label="Ver descrição completa da argila Branca Shiro">Base clara</a>
+        <a href="/pages/branca-shiro.html" class="hover:underline" aria-label="Ver descrição — Branca Shiro">Base clara</a>
       </p>
     </header>
 
-    <a href="/pages/branca-shiro.html" aria-label="Abrir página de detalhes da argila Branca Shiro" class="block relative">
-      <img id="img-branca-shiro" src="/images/argilas/branca-shiro.png" alt="Embalagem de 10 kg de Branca Shiro Pascoal"
-           class="w-full h-44 object-contain rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    <a href="/pages/branca-shiro.html" aria-label="Abrir página — Branca Shiro" class="block relative">
+      <img id="img-branca-shiro" src="/images/argilas/branca-shiro.png" alt="Embalagem de 10 kg de Branca Shiro Pascoal" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
     <p class="text-sm text-[var(--secondary-color)] my-4">Pascoal • 10 kg • Amostras de queima</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/branca-shiro.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Branca Shiro">Saiba mais</a>
-      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Branca%20Shiro%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Branca Shiro via WhatsApp">Comprar</a>
+      <a href="/pages/branca-shiro.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Branca Shiro">Saiba mais</a>
+      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Branca%20Shiro%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Branca Shiro">Comprar</a>
     </footer>
   </div>
 </article>
+
 <article class="argila produto" data-categorias="massas argilas" data-tags="escultura" id="card-terracota-chamote-branco">
   <div class="bg-white rounded-2xl p-6 shadow-smooth h-full flex flex-col">
     <header class="mb-3">
       <h3 class="text-xl font-semibold">
-        <a href="/pages/terracota-chamote-branco.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes da argila Terracota com chamote branco">Terracota com chamote branco</a>
+        <a href="/pages/terracota-chamote-branco.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Ver detalhes — Terracota com chamote branco">Terracota com chamote branco</a>
       </h3>
       <p class="text-sm text-[color:rgba(0,0,0,.6)]">
-        <a href="/pages/terracota-chamote-branco.html" class="hover:underline" aria-label="Ver descrição completa da argila Terracota com chamote branco">Base avermelhada com grãos brancos</a>
+        <a href="/pages/terracota-chamote-branco.html" class="hover:underline" aria-label="Ver descrição — Terracota com chamote branco">Base avermelhada | Grãos brancos</a>
       </p>
     </header>
 
-    <a href="/pages/terracota-chamote-branco.html" aria-label="Abrir página de detalhes da argila Terracota com chamote branco" class="block relative">
-      <img id="img-terracota-chamote-branco" src="/images/argilas/terracota-chamote-branco.jpg" alt="Amostra de Terracota com chamote branco Pascoal"
-           class="w-full h-44 object-contain rounded-xl shadow mb-4 carousel-fade" loading="lazy" decoding="async" />
+    <a href="/pages/terracota-chamote-branco.html" aria-label="Abrir página — Terracota com chamote branco" class="block relative">
+      <img id="img-terracota-chamote-branco" src="/images/argilas/terracota-chamote-branco.jpg" alt="Amostra de Terracota com chamote branco Pascoal" class="w-full h-44 object-cover rounded-xl shadow mb-4 transition-all duration-700 ease-in-out" loading="lazy" decoding="async">
     </a>
 
     <p class="text-sm text-[var(--secondary-color)] my-4">Pascoal • 10 kg • Detalhe da textura</p>
 
     <footer class="mt-auto flex items-center justify-between">
-      <a href="/pages/terracota-chamote-branco.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais sobre a argila Terracota com chamote branco">Saiba mais</a>
-      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Terracota%20com%20chamote%20branco%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar argila Terracota com chamote branco via WhatsApp">Comprar</a>
+      <a href="/pages/terracota-chamote-branco.html" class="text-[var(--tertiary-color)] hover:underline" aria-label="Saiba mais — Terracota com chamote branco">Saiba mais</a>
+      <a href="https://wa.me/5521998898984?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20o%20pre%C3%A7o%20e%20a%20disponibilidade%20da%20massa%20Pascoal%20Terracota%20com%20chamote%20branco%20de%2010%20kg%20para%20retirada%20em%20Volta%20Redonda." class="inline-flex items-center rounded-full bg-[var(--tertiary-color)] text-white px-4 py-2 text-sm hover:bg-[var(--secondary-color)]" target="_blank" rel="noopener" aria-label="Comprar — Terracota com chamote branco">Comprar</a>
     </footer>
   </div>
 </article>
-<style>
-  .carousel-fade { transition: opacity .6s ease; }
-  .is-fading { opacity: 0; }
-</style>
-
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const carrosseis = [
-      {"id": "img-bruna", "imagens": ["/images/argilas/bruna.png", "/images/argilas/bruna-amostras.png"]},
-      {"id": "img-shoko", "imagens": ["/images/argilas/shoko.png", "/images/argilas/shoko-amostras.png"]},
-      {"id": "img-caffe", "imagens": ["/images/argilas/caffe.png", "/images/argilas/caffe-amostras.png"]},
-      {"id": "img-porcelana", "imagens": ["/images/argilas/porcelana.png", "/images/argilas/porcelana-amostras.png"]},
-      {"id": "img-branca-shiro", "imagens": ["/images/argilas/branca-shiro.png", "/images/argilas/branca-shiro-amostras.png"]},
-      { id: "img-creme",    imagens: ["/images/argilas/Creme.png",     "/images/argilas/Creme1.png"] },
-      { id: "img-tabaco",   imagens: ["/images/argilas/Tabaco-2.png",  "/images/argilas/Tabaco-3.png"] },
-      { id: "img-terracota",imagens: ["/images/argilas/Terracota-1.png","/images/argilas/Terracota-2.png"] },
-      { id: "img-marfim",   imagens: ["/images/argilas/Marfim.png",    "/images/argilas/Marfim-2.png"] },
-      { id: "img-preta",    imagens: ["/images/argilas/Preta-1.png",   "/images/argilas/Preta-Baixa.png"] }
-    ];
-    const intervalo = 3500;
-
-    carrosseis.forEach(({ id, imagens }) => {
-      const el = document.getElementById(id);
-      if (!el || !imagens || imagens.length < 2) return;
-
-      let i = 0;
-      setInterval(() => {
-        i = (i + 1) % imagens.length;
-        el.classList.add("is-fading");
-        setTimeout(() => {
-          el.src = imagens[i];
-          el.classList.remove("is-fading");
-        }, 500);
-      }, intervalo);
-    });
-  });
+document.addEventListener('DOMContentLoaded', () => {
+  const fotos = {
+  "img-kit-ferramentas-massa-escolar": [
+    [
+      "/images/kit-ferramentas-massa-escolar/foto-1.webp",
+      "Kit Ferramentas + Massa Cerâmica Pascoal Escolar — 2 kg — foto 1"
+    ],
+    [
+      "/images/kit-ferramentas-massa-escolar/foto-2.webp",
+      "Kit Ferramentas + Massa Cerâmica Pascoal Escolar — 2 kg — foto 2"
+    ]
+  ],
+  "img-kit-4-argilas": [
+    [
+      "/images/kit-4-argilas/foto-1.webp",
+      "Kit 4 Argilas Pascoal — 2 kg — foto 1"
+    ],
+    [
+      "/images/kit-4-argilas/D_NQ_NP_2X_718675-MLB124003959803_122026-F-kit-4-argilas-pascoal-para-ceramica-e-modelagem-2kg.webp",
+      "Kit 4 Argilas Pascoal — 2 kg — foto 2"
+    ],
+    [
+      "/images/kit-4-argilas/D_NQ_NP_2X_970985-MLB124003163579_122026-F-kit-4-argilas-pascoal-para-ceramica-e-modelagem-2kg.webp",
+      "Kit 4 Argilas Pascoal — 2 kg — foto 3"
+    ]
+  ],
+  "img-esponja-redonda": [
+    [
+      "/images/esponja-redonda/foto-1.webp",
+      "Esponja Redonda Amarela — 2 unidades — foto 1"
+    ],
+    [
+      "/images/esponja-redonda/foto-2.webp",
+      "Esponja Redonda Amarela — 2 unidades — foto 2"
+    ],
+    [
+      "/images/esponja-redonda/foto-3.webp",
+      "Esponja Redonda Amarela — 2 unidades — foto 3"
+    ],
+    [
+      "/images/esponja-redonda/foto-4.webp",
+      "Esponja Redonda Amarela — 2 unidades — foto 4"
+    ],
+    [
+      "/images/esponja-redonda/foto-5.webp",
+      "Esponja Redonda Amarela — 2 unidades — foto 5"
+    ],
+    [
+      "/images/esponja-redonda/foto-6.webp",
+      "Esponja Redonda Amarela — 2 unidades — foto 6"
+    ]
+  ],
+  "img-kit-modelagem-8-pecas": [
+    [
+      "/images/kit-modelagem-8-pecas/conjunto.webp",
+      "Kit completo na bancada"
+    ],
+    [
+      "/images/kit-modelagem-8-pecas/costela-madeira.webp",
+      "Costela de madeira"
+    ],
+    [
+      "/images/kit-modelagem-8-pecas/espatula.webp",
+      "Espátula de madeira"
+    ],
+    [
+      "/images/kit-modelagem-8-pecas/agulha.webp",
+      "Agulha"
+    ],
+    [
+      "/images/kit-modelagem-8-pecas/esteca-dupla.webp",
+      "Esteca de laço dupla"
+    ],
+    [
+      "/images/kit-modelagem-8-pecas/esponja.webp",
+      "Esponja redonda"
+    ],
+    [
+      "/images/kit-modelagem-8-pecas/fio-corte.webp",
+      "Fio de corte com pegadores"
+    ],
+    [
+      "/images/kit-modelagem-8-pecas/esteca-laco.webp",
+      "Esteca de laço com cabo de madeira"
+    ],
+    [
+      "/images/kit-modelagem-8-pecas/costela-metalica.webp",
+      "Costela metálica"
+    ],
+    [
+      "/images/kit-modelagem-8-pecas/modelagem.webp",
+      "Modelagem com espátula de madeira"
+    ],
+    [
+      "/images/kit-modelagem-8-pecas/acabamento.webp",
+      "Acabamento com esponja"
+    ]
+  ],
+  "img-bianca": [
+    [
+      "/images/argilas/Bianca-3.png",
+      "Argila Bianca – bloco de 10kg"
+    ],
+    [
+      "/images/argilas/Bianca-2.png",
+      "Segunda foto da Argila Bianca"
+    ]
+  ],
+  "img-creme": [
+    [
+      "/images/argilas/Creme.png",
+      "Argila Creme – bloco de 10kg"
+    ],
+    [
+      "/images/argilas/Creme1.png",
+      "Segunda foto da Argila Creme"
+    ]
+  ],
+  "img-tabaco": [
+    [
+      "/images/argilas/Tabaco-2.png",
+      "Argila Tabaco – bloco de 10kg"
+    ],
+    [
+      "/images/argilas/Tabaco-3.png",
+      "Segunda foto da Argila Tabaco"
+    ]
+  ],
+  "img-terracota": [
+    [
+      "/images/argilas/Terracota-1.png",
+      "Argila Terracota – bloco de 10 kg"
+    ],
+    [
+      "/images/argilas/Terracota-2.png",
+      "Segunda foto da Argila Terracota"
+    ]
+  ],
+  "img-marfim": [
+    [
+      "/images/argilas/Marfim.png",
+      "Argila Marfim – bloco de 10kg"
+    ],
+    [
+      "/images/argilas/Marfim-2.png",
+      "Segunda foto da Argila Marfim"
+    ]
+  ],
+  "img-preta": [
+    [
+      "/images/argilas/Preta-1.png",
+      "Argila Preta de baixa temperatura – bloco de 10 kg"
+    ],
+    [
+      "/images/argilas/Preta-Baixa.png",
+      "Variação de cor da Argila Preta (baixa) por temperatura de queima"
+    ]
+  ],
+  "img-bruna": [
+    [
+      "/images/argilas/bruna.png",
+      "Embalagem de 10 kg de Bruna Pascoal"
+    ],
+    [
+      "/images/argilas/bruna-amostras.png",
+      "Amostras de Bruna em diferentes temperaturas"
+    ]
+  ],
+  "img-shoko": [
+    [
+      "/images/argilas/shoko.png",
+      "Embalagem de 10 kg de Shoko Pascoal"
+    ],
+    [
+      "/images/argilas/shoko-amostras.png",
+      "Amostras de Shoko em diferentes temperaturas"
+    ]
+  ],
+  "img-caffe": [
+    [
+      "/images/argilas/caffe.png",
+      "Embalagem de 10 kg de Caffè Pascoal"
+    ],
+    [
+      "/images/argilas/caffe-amostras.png",
+      "Amostras de Caffè em diferentes temperaturas"
+    ]
+  ],
+  "img-porcelana": [
+    [
+      "/images/argilas/porcelana.png",
+      "Embalagem de 10 kg de Porcelana Pascoal"
+    ],
+    [
+      "/images/argilas/porcelana-amostras.png",
+      "Amostras de Porcelana em diferentes temperaturas"
+    ]
+  ],
+  "img-branca-shiro": [
+    [
+      "/images/argilas/branca-shiro.png",
+      "Embalagem de 10 kg de Branca Shiro Pascoal"
+    ],
+    [
+      "/images/argilas/branca-shiro-amostras.png",
+      "Amostras de Branca Shiro em diferentes temperaturas"
+    ]
+  ],
+  "img-terracota-chamote-branco": [
+    [
+      "/images/argilas/terracota-chamote-branco.jpg",
+      "Amostra de Terracota com chamote branco Pascoal"
+    ]
+  ]
+};
+  const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
+  for (const [id, lista] of Object.entries(fotos)) {
+    const img = document.getElementById(id);
+    if (!img || lista.length < 2) continue;
+    const card = img.closest('article');
+    let atual = 0, trocando = false;
+    setInterval(async () => {
+      if (reduzir.matches || document.hidden || card.hidden || trocando) return;
+      const area = img.getBoundingClientRect();
+      if (area.bottom < 0 || area.top > innerHeight) return;
+      trocando = true;
+      const proxima = (atual + 1) % lista.length;
+      const [src, alt] = lista[proxima];
+      const foto = new Image();
+      foto.src = src;
+      try {
+        await foto.decode();
+        if (card.hidden || document.hidden || reduzir.matches) return;
+        img.classList.add('troca');
+        await new Promise(resolve => setTimeout(resolve, 500));
+        img.src = src;
+        img.alt = alt;
+        atual = proxima;
+      } catch {
+        // Mantém a foto atual se a próxima não carregar.
+      } finally {
+        img.classList.remove('troca');
+        trocando = false;
+      }
+    }, 3500);
+  }
+});
 </script>
 
 <p id="filter-empty-message" class="col-span-full py-8 text-center text-sm text-[var(--secondary-color)]" role="status" aria-live="polite" hidden>
