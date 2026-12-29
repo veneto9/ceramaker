@@ -13,7 +13,7 @@
   <!-- Fontes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700;900&family=Poppins:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -209,6 +209,35 @@
       .cm-header-inner { min-height: 62px; }
       .cm-brand img { height: 54px; }
     }
+   
+    /* Estilos exclusivos da página Nossa História */
+    .cm-about{width:min(960px,calc(100% - 40px));margin:0 auto;padding:32px 0;display:grid;gap:32px;font-family:Lato,Arial,sans-serif;color:#615b4e;font-size:16px;line-height:1.75}
+    .cm-about h1,.cm-about h2{font-family:"Playfair Display",Georgia,serif;color:#692e26;font-weight:600;line-height:1.25}
+    .about-hero{text-align:center;padding:16px 0 8px}
+    .about-hero h1{font-size:clamp(32px,5vw,44px);margin:0 0 12px}
+    .about-hero p{font-size:18px;font-style:italic;max-width:680px;margin:auto}
+    .about-hero span{display:block;width:48px;height:2px;background:#a6492e;margin:20px auto 0}
+    .about-story,.about-values article{background:#faf7f1;border:1px solid rgba(97,91,78,.12);border-radius:16px}
+    .about-story{padding:clamp(20px,5vw,48px)}
+    .about-story p{max-width:72ch;margin:0 auto 16px}
+    .about-story p:last-child{margin-bottom:0}
+    .about-story hr{max-width:72ch;margin:24px auto;border:0;border-top:1px solid #d8cfc0}
+    .about-mission{background:#692e26;border-radius:16px;padding:32px clamp(20px,5vw,48px);text-align:center;color:#faf7f1}
+    .about-mission h2{font-family:Lato,Arial,sans-serif;color:#ebe5d9;text-transform:uppercase;letter-spacing:.1em;font-size:13px;margin-bottom:16px}
+    .about-mission p{font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,3vw,27px);line-height:1.5;max-width:760px;margin:auto}
+    .about-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .about-values article{padding:24px}
+    .about-values svg{width:28px;height:28px;color:#a6492e;margin-bottom:12px}
+    .about-values h2{font-size:22px;margin-bottom:10px}
+    .about-values p{font-size:15px;line-height:1.65}
+    .about-end{text-align:center;padding:12px 0}
+    .about-end h2{font-size:24px;margin-bottom:16px}
+    .about-end a{display:inline-flex;align-items:center;gap:9px;padding:10px 20px;background:#a6492e;color:white;border-radius:10px;font-weight:700;text-decoration:none}
+    .about-end a:hover{background:#873922}
+    .about-end a:focus-visible{outline:2px solid #692e26;outline-offset:4px}
+    .about-end svg{width:20px;height:20px}
+    @media(max-width:767px){.cm-about{width:calc(100% - 24px);gap:24px;padding:24px 0}.about-values{grid-template-columns:1fr}.about-values article{padding:20px}.about-hero p{font-size:16px}}
+
   </style>
 
   <!-- Schema.org -->
@@ -262,108 +291,33 @@
   </div>
 </header>
 
-<main id="main-content">
-
-  <!-- HERO -->
-  <section class="container-main pt-10 pb-6 text-center">
-    <h1 class="text-4xl sm:text-5xl font-bold text-[var(--secondary-color)]" style="text-wrap:balance;">
-      Nossa História
-    </h1>
-    <p class="mt-3 text-lg sm:text-xl max-w-2xl mx-auto text-[var(--text-color)]" style="text-wrap:pretty;">
-      Onde a argila encontra a tecnologia — e o fazer manual se transforma em ferramenta para quem ama produzir peças legais no atelier.
-    </p>
+<main id="main-content" class="cm-about">
+  <section class="about-hero">
+    <h1>Nossa História</h1>
+    <p>Onde a argila encontra a tecnologia e o fazer manual ganha novas possibilidades.</p>
+    <span aria-hidden="true"></span>
   </section>
-
-  <!-- BLOCO PRINCIPAL DE TEXTO -->
-  <section class="my-4">
-    <div class="container-main">
-      <div class="px-6 sm:px-10 py-8 sm:py-10 rounded-3xl shadow-smooth bg-[var(--secondary-color)] text-[var(--background-color)]">
-        <div class="max-w-3xl mx-auto space-y-4 text-[0.95rem] sm:text-[1.05rem] leading-relaxed [text-align:justify] [text-justify:inter-word] [hyphens:auto]">
-          <p>
-            A Ceramaker nasceu de um encontro improvável entre dois mundos: tecnologia e argila. Durante anos vivi entre gestão, salas de aula,  pesquisa
-            e linguagem de programação, enquanto o desejo de criar com as mãos crescia em silêncio. A cerâmica chegou primeiro como curiosidade —
-            depois virou vício, depois ofício, até se tornar o centro da minha rotina.
-          </p>
-          <p>
-            No ateliê, percebi rápido que muitas dificuldades do dia a dia não eram “falta de talento”, e sim falta de ferramenta adequada:
-            cortadores que não respeitavam o desenho, texturas repetitivas, e massas cerâmicas difíceis de acessar na região.
-            A Ceramaker começa justamente aí: em respostas práticas para problemas reais da bancada da minha casa.
-          </p>
-          <p>
-            Cada carimbo, rolo ou cortador que oferecemos começou como pela necessidade interna.
-            Antes de chegar ao catálogo, passa por testes em atelier: como a ferramenta se comporta no ponto de couro,
-            se marca bem em placas mais grossas, se aguenta o uso repetido, se facilita produção em série
-            sem engessar o estilo de quem cria. Nesse caminho entendemos que mais uma vertente na modelagem personalizada se abre com a impressão 3d. 
-          </p>
-          <p class="font-semibold">
-            Nossa missão é democratizar matéria-prima e produtos de qualidade para ceramistas que querem produzir mais e melhor, sem abrir mão da autoria.
-          </p>
-          <p>
-            Por isso trabalhamos com argilas selecionadas, ferramentas desenhadas em diálogo com a prática
-            e um atendimento direto, via WhatsApp e Instagram.
-          </p>
-          <p>
-            Obrigado por escolher a Ceramaker!
-            Siga nosso instagram 
-            <a href="https://www.instagram.com/studioceramaker/" class="text-[0.70rem] flex items-center gap-2 hover:underline" target="_blank" rel="noopener">📷 Instagram @studioceramaker</a>
-          </p>
-        </div>
-      </div>
-    </div>
+  <section class="about-story" aria-label="História da Ceramaker">
+    <p>A Ceramaker nasceu de um encontro improvável entre dois mundos: tecnologia e argila. Durante anos vivi entre gestão, salas de aula, pesquisa e linguagem de programação, enquanto o desejo de criar com as mãos crescia em silêncio. A cerâmica chegou primeiro como curiosidade, depois virou paixão, ofício e parte central da minha rotina.</p>
+    <p>No ateliê, percebi que muitas dificuldades do dia a dia não eram falta de talento, mas falta de ferramentas adequadas: cortadores que não respeitavam o desenho, texturas repetitivas e massas cerâmicas difíceis de acessar na região.</p>
+    <p>A Ceramaker começa justamente aí: em respostas práticas para problemas reais da bancada da minha casa.</p>
+    <hr>
+    <p>Cada carimbo, rolo ou cortador que oferecemos surgiu de uma necessidade do próprio ateliê. Antes de chegar ao catálogo, passa por testes de aplicação, resistência e qualidade de acabamento.</p>
+    <p>Nesse processo, descobrimos também novas possibilidades de modelagem personalizada por meio da impressão 3D.</p>
   </section>
-
-  <!-- SEÇÃO PROPÓSITO / VALORES -->
-  <section class="container-main py-10">
-    <div class="grid gap-6 md:grid-cols-3">
-      <article class="bg-white rounded-2xl p-6 shadow-smooth h-full">
-        <h2 class="text-xl font-semibold text-[var(--tertiary-color)] mb-2">Propósito</h2>
-        <p class="text-sm text-[var(--secondary-color)]">
-          Tornar a vida de quem trabalha com argila mais simples, previsível e criativa — com produtos que resolvem o dia a dia sem burocracia.
-        </p>
-      </article>
-
-      <article class="bg-white rounded-2xl p-6 shadow-smooth h-full">
-        <h2 class="text-xl font-semibold text-[var(--tertiary-color)] mb-2">Como trabalhamos</h2>
-        <p class="text-sm text-[var(--secondary-color)]">
-          Desenhamos, testamos e ajustamos cada ferramenta no próprio atelier. Se não funciona na bancada real,
-          não entra no catálogo. Feedback de ceramistas vira atualização constante.
-        </p>
-      </article>
-
-      <article class="bg-white rounded-2xl p-6 shadow-smooth h-full">
-        <h2 class="text-xl font-semibold text-[var(--tertiary-color)] mb-2">Para quem é</h2>
-        <p class="text-sm text-[var(--secondary-color)]">
-          Para quem está montando o primeiro forno, para quem já vive de louça e para quem dá aula
-          e precisa de recursos confiáveis para os alunos. Atelier pequeno, médio ou grande: a Ceramaker nasce pensando em todos eles.
-        </p>
-      </article>
-    </div>
+  <section class="about-mission">
+    <h2>Nossa missão</h2>
+    <p>Democratizar o acesso a matérias-primas e ferramentas de qualidade para ceramistas que querem produzir mais e melhor, sem abrir mão da autoria.</p>
   </section>
-
-  <!-- CTA FINAL -->
-  <section class="container-main pb-10">
-    <div class="bg-white rounded-3xl py-8 px-6 sm:px-8 text-center shadow-smooth">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-[var(--tertiary-color)] mb-3">
-        Quer levar a Ceramaker para o seu atelier?
-      </h2>
-      <p class="text-base sm:text-[1.06rem] text-[var(--secondary-color)] mb-6 max-w-2xl mx-auto">
-        Fale com a gente, peça o catálogo atualizado e descubra quais argilas e ferramentas fazem mais sentido para o seu jeito de produzir.
-      </p>
-      <div class="flex flex-wrap justify-center gap-3">
-        <a href="https://wa.me/5521998898984?text=Quero%20receber%20o%20cat%C3%A1logo%20da%20Ceramaker"
-           class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm sm:text-base font-bold text-[var(--background-color)] bg-[var(--tertiary-color)] hover:bg-[var(--secondary-color)] transition-colors"
-           target="_blank" rel="noopener">
-          Pedir catálogo pelo WhatsApp
-        </a>
-        <a href="https://www.instagram.com/studioceramaker/"
-           class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm sm:text-base font-bold text-[var(--tertiary-color)] border border-[var(--secondary-color)] bg-white hover:bg-[var(--primary-color)]/20 transition-colors"
-           target="_blank" rel="noopener">
-          Conhecer pelo Instagram
-        </a>
-      </div>
-    </div>
+  <section class="about-values" aria-label="Propósito e modo de trabalho">
+    <article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><h2>Propósito</h2><p>Tornar a vida de quem trabalha com argila mais simples, previsível e criativa, com produtos que atendam às necessidades do dia a dia.</p></article>
+    <article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L15 12l-3-3z"/></svg><h2>Como trabalhamos</h2><p>Desenhamos, testamos e ajustamos nossas ferramentas no próprio ateliê. A experiência dos ceramistas orienta nosso aprimoramento.</p></article>
+    <article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v2"/></svg><h2>Para quem é</h2><p>Ceramistas iniciantes, profissionais, professores, estudantes e ateliês de diferentes portes.</p></article>
   </section>
-
+  <section class="about-end">
+    <h2>Obrigado por escolher a Ceramaker!</h2>
+    <a href="https://www.instagram.com/studioceramaker/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg>@studioceramaker</a>
+  </section>
 </main>
 
 <!-- FOOTER -->
