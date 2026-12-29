@@ -1572,10 +1572,15 @@
     box-shadow: 0 16px 36px rgba(60, 42, 30, .10);
   }
 
-  /* Espaçamento uniforme acima e abaixo do banner */
-  .hero {
-    padding-top: 18px !important;
-    padding-bottom: 32px !important;
+  /* Espaço entre as seções da página inicial */
+  :root { --espaco-secoes: 32px; }
+  @media (max-width: 760px) {
+    :root { --espaco-secoes: 24px; }
+  }
+  #conteudo-principal > .section:first-child { padding-bottom: 0; }
+  #conteudo-principal > .hero {
+    padding-top: var(--espaco-secoes);
+    padding-bottom: var(--espaco-secoes);
   }
 
   .hero + .section {
@@ -1583,7 +1588,7 @@
   }
 
   .site-footer {
-    padding-top: 32px !important;
+    padding-top: var(--espaco-secoes);
   }
 
   .hero-panel-simple::before,
@@ -1738,9 +1743,7 @@
     }
   }
 
-  main > .section:first-child + .hero {
-    margin-top: -32px;
-  }
+
 </style>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-CFT1Q302RD"></script>
 <script>
@@ -1750,7 +1753,7 @@
     gtag("config", "G-CFT1Q302RD");
   </script>
 <style>
-#como-chegar{background:var(--cream-soft);border-radius:var(--radius-md);padding:clamp(22px,4vw,44px);margin:24px auto 36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+#como-chegar{background:var(--cream-soft);border-radius:var(--radius-md);padding:clamp(22px,4vw,44px);margin:0 auto var(--espaco-secoes);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
 #como-chegar h2{font-size:clamp(26px,4vw,36px);color:var(--brown);margin-bottom:12px}
 #como-chegar p{margin:4px 0;color:var(--charcoal)}
 #como-chegar .acoes-local{display:grid;gap:10px;flex:1 1 235px;max-width:320px}
@@ -1758,7 +1761,7 @@
 @media(max-width:650px){#como-chegar .acoes-local{max-width:none}}
 </style>
 <style>
-#avaliacoes{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(20px,3vw,40px);padding:clamp(22px,3vw,36px);background:white;border-radius:var(--radius-md);box-shadow:0 12px 32px #44291512;color:#692e26;margin-bottom:14px}
+#avaliacoes{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(20px,3vw,40px);padding:clamp(22px,3vw,36px);background:white;border-radius:var(--radius-md);box-shadow:0 12px 32px #44291512;color:#692e26;margin-bottom:0}
 #avaliacoes [hidden]{display:none}
 #avaliacoes h2{font:700 1.08rem Lato,sans-serif;display:flex;align-items:center;gap:10px;margin:0}
 #avaliacoes .estrelas{display:flex;align-items:center;gap:12px;margin:10px 0;line-height:1.1}
